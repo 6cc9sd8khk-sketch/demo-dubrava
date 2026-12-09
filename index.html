@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дубрава — мебель из массива дуба на заказ</title>
+<meta name="description" content="Каталог мебели из массива дуба и ясеня: столы, стулья, шкафы, кровати. Изготовление в Сербии, доставка по Балканам.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cr:#F4EFE6;--cr2:#EAE2D4;--gr:#2F4A3A;--oak:#B98A5A;--ink:#2A2620;--mut:#857B6E;--ln:#DDD3C3}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--cr);color:var(--ink);font:400 16px/1.6 Manrope,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,serif;font-weight:500;margin:0;line-height:1.1}p{margin:0}a{color:inherit}
+.w{max-width:1360px;margin:0 auto;padding:0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--gr);color:#fff;border:0;border-radius:10px;padding:15px 24px;font:600 15px Manrope;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{background:#243B2E}.btn.o{background:none;border:1.5px solid var(--ink);color:var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
+header{position:sticky;top:0;z-index:30;background:var(--cr);border-bottom:1px solid var(--ln)}
+.hd{display:flex;align-items:center;gap:30px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font:600 24px Lora;text-decoration:none}
+.hd nav{display:flex;gap:26px;flex:1;font-weight:500;font-size:15px}.hd nav a{text-decoration:none}.hd nav a:hover{color:var(--oak)}
+.qb{margin-left:auto;position:relative;display:flex;align-items:center;gap:8px;background:var(--cr2);border:0;border-radius:10px;padding:12px 16px;font:600 14px Manrope;cursor:pointer}
+.qb b{background:var(--oak);color:#fff;border-radius:20px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.qb.bump{animation:bump .4s}@keyframes bump{50%{transform:scale(1.12)}}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;padding-top:50px;padding-bottom:70px}
+.hero h1{font-size:clamp(42px,5.4vw,80px)}.hero h1 i{color:var(--oak)}
+.hero p{font-size:18px;color:var(--mut);margin:24px 0 32px;max-width:500px}
+.hero .pic{aspect-ratio:5/4;border-radius:24px;background:var(--cr2);position:relative;overflow:hidden}
+.hero .pic svg{width:100%;height:100%}
+.hero .bd{position:absolute;left:24px;bottom:24px;background:#fff;border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.usp{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.usp div{padding:26px 24px;border-right:1px solid var(--ln)}.usp div:last-child{border:0}.usp b{display:block;font:600 20px Lora}.usp span{color:var(--mut);font-size:14px}
+/* каталог */
+.cat{padding-top:80px;padding-bottom:80px}
+.cat-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+.cat-h h2{font-size:clamp(34px,4vw,56px)}
+.lay{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
+.flt{position:sticky;top:94px;display:grid;gap:26px}
+.flt h4{margin:0 0 12px;font:700 12px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.chk{display:grid;gap:8px}.chk label{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px}.chk label span{margin-left:auto;color:var(--mut);font-size:13px}
+.chk input{accent-color:var(--gr);width:17px;height:17px}
+.wood{display:flex;gap:8px;flex-wrap:wrap}.wood button{display:flex;align-items:center;gap:8px;border:1.5px solid var(--ln);background:#fff;border-radius:30px;padding:6px 12px 6px 6px;cursor:pointer;font:500 13px Manrope}
+.wood button i{width:20px;height:20px;border-radius:50%}.wood button.on{border-color:var(--gr);background:var(--gr);color:#fff}
+.rng{display:grid;gap:8px}.rng input{accent-color:var(--gr);width:100%}.rng .v{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.srch{flex:1;min-width:200px;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--ln);border-radius:10px;padding:0 14px}
+.srch input{border:0;outline:none;flex:1;padding:13px 0;font:400 15px Manrope;background:none}
+select.so{border:1.5px solid var(--ln);background:#fff;border-radius:10px;padding:13px;font:500 15px Manrope;outline:none}
+.cnt{font-size:14px;color:var(--mut);width:100%}
+.chips{display:flex;gap:6px;flex-wrap:wrap;width:100%}.chips button{background:var(--cr2);border:0;border-radius:20px;padding:5px 12px;font:500 13px Manrope;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pr{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;cursor:pointer}
+.pr:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(42,38,32,.1)}
+.pr .im{aspect-ratio:1;background:var(--cr2);position:relative}.pr .im svg{width:100%;height:100%}
+.pr .nw{position:absolute;left:12px;top:12px;background:var(--oak);color:#fff;font:700 11px Manrope;letter-spacing:.06em;border-radius:6px;padding:4px 8px;text-transform:uppercase}
+.pr .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pr h3{font-size:20px}.pr .m{font-size:13px;color:var(--mut)}
+.pr .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.pr .p{font-weight:700;font-size:17px}
+.add{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--ln);background:none;cursor:pointer;font-size:20px;transition:.2s}
+.add.on{background:var(--gr);color:#fff;border-color:var(--gr)}
+.none{display:none;padding:60px;text-align:center;background:#fff;border-radius:18px;color:var(--mut)}
+.mf{display:none}
+/* модалка товара */
+.ov{position:fixed;inset:0;background:rgba(42,38,32,.45);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}.ov.op{display:flex}
+.pm{background:var(--cr);border-radius:24px;max-width:1040px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.1fr 1fr;position:relative}
+.pm .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:20px;z-index:2}
+.pm .im{background:var(--cr2);min-height:420px}.pm .im svg{width:100%;height:100%}
+.pm .in{padding:40px 34px;display:flex;flex-direction:column;gap:16px}
+.pm h2{font-size:36px}.pm .opt h4{margin:0 0 8px;font:700 12px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:1.5px solid var(--ln);background:#fff;border-radius:8px;padding:8px 12px;font:500 14px Manrope;cursor:pointer}.seg button.on{border-color:var(--gr);background:var(--gr);color:#fff}
+.pm .p{font:600 30px Lora}
+.pm table{width:100%;border-collapse:collapse;font-size:14px}.pm td{padding:7px 0;border-bottom:1px solid var(--ln)}.pm td:last-child{text-align:right;font-weight:600}
+/* корзина КП */
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:60;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.dr.op{transform:none;box-shadow:-20px 0 60px rgba(0,0,0,.12)}.dr .h{display:flex;justify-content:space-between;align-items:center;padding:24px;border-bottom:1px solid var(--ln)}
+.dr .l{flex:1;overflow:auto;padding:10px 24px}
+.ql{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ln)}
+.ql .t{width:64px;height:64px;border-radius:10px;background:var(--cr2);overflow:hidden}.ql .t svg{width:100%;height:100%}
+.ql b{display:block;font:600 16px Lora}.ql small{color:var(--mut)}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:28px;height:28px;border-radius:6px;border:1px solid var(--ln);background:none;cursor:pointer}
+.dr .f{padding:20px 24px;border-top:1px solid var(--ln);display:grid;gap:10px}
+.dr input{border:1.5px solid var(--ln);border-radius:10px;padding:13px;font:400 15px Manrope;outline:none}.dr input.err{border-color:#C0563B}
+.dr .sum{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+.bg{position:fixed;inset:0;z-index:55;background:rgba(42,38,32,.35);display:none}.bg.op{display:block}
+.proc{background:var(--gr);color:#E9E3D6;padding:90px 0}
+.proc .g{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:50px}
+.proc b{font:500 54px Lora;color:var(--oak);display:block}.proc h3{font-size:22px;margin:10px 0 8px;color:#fff}.proc p{font-size:15px;opacity:.75}
+footer{padding:40px 0;font-size:14px;color:var(--mut)}footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:1060px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.hd nav{display:none}.hero,.lay,.pm{grid-template-columns:1fr}.usp,.proc .g{grid-template-columns:1fr 1fr}.usp div:nth-child(2){border:0}
+ .flt{position:fixed;inset:auto 0 0 0;top:auto;background:var(--cr);z-index:45;padding:24px;max-height:80vh;overflow:auto;border-radius:20px 20px 0 0;transform:translateY(110%);transition:.4s}
+ .flt.op{transform:none;box-shadow:0 -20px 50px rgba(0,0,0,.15)}.mf{display:inline-flex}.pm .im{min-height:260px}.pm .in{padding:26px 20px}}
+@media(max-width:520px){.hero .bd{left:12px;bottom:12px;transform:scale(.85);transform-origin:left bottom}.grid{grid-template-columns:1fr 1fr;gap:12px}.pr h3{font-size:16px}.pr .bd{padding:12px}.pr .p{font-size:15px}.add{width:34px;height:34px}.qb span{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w hd"><a class="logo" href="#"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M14 2c6 4 9 9 9 14a9 9 0 0 1-18 0c0-5 3-10 9-14z" fill="#2F4A3A"/><path d="M14 8v18M14 14l-4-3M14 18l4-3" stroke="#F4EFE6" stroke-width="1.6" fill="none"/></svg>Дубрава</a>
+<nav><a href="#cat">Каталог</a><a href="#proc">Как мы работаем</a><a href="#cat" data-c="Столы">Столы</a><a href="#cat" data-c="Хранение">Хранение</a></nav>
+<button class="qb" id="qb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg><span>Запрос КП</span><b id="qn">0</b></button></div></header>
+<main>
+<div class="w hero">
+ <div><p style="font-weight:600;color:var(--oak);margin-bottom:16px">Мастерская в Шумадии · с 1998</p><h1>Мебель из массива, которая <i>переживёт</i> моду</h1><p>Каталог из 40+ моделей — каждую изготовим под ваш размер и цвет. Соберите список и получите коммерческое предложение за 1 рабочий день.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#cat">Открыть каталог</a><a class="btn o" href="#proc">Как заказать</a></div></div>
+ <div class="pic"><svg viewBox="0 0 600 480"><rect width="600" height="480" fill="#EAE2D4"/><rect y="360" width="600" height="120" fill="#DCCFBA"/><rect x="380" y="60" width="160" height="220" fill="#F7F3EC" stroke="#DDD3C3"/><path d="M460 60v220M380 170h160" stroke="#DDD3C3"/>
+ <rect x="80" y="250" width="380" height="22" rx="4" fill="#B98A5A"/><rect x="80" y="266" width="380" height="8" fill="#9C7146"/><rect x="104" y="272" width="16" height="110" fill="#9C7146"/><rect x="420" y="272" width="16" height="110" fill="#9C7146"/>
+ <g fill="#2F4A3A"><rect x="140" y="190" width="70" height="8" rx="3"/><rect x="140" y="198" width="8" height="70"/><rect x="200" y="160" width="8" height="140"/></g>
+ <g fill="#2F4A3A"><rect x="330" y="190" width="70" height="8" rx="3"/><rect x="392" y="198" width="8" height="70"/><rect x="330" y="160" width="8" height="140"/></g>
+ <path d="M250 250c0-30 10-50 20-60 10 10 20 30 20 60" fill="#6F8F6B"/><rect x="262" y="230" width="16" height="20" fill="#F4EFE6"/></svg>
+ <div class="bd"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#2F4A3A"/><path d="M10 17l5 5 9-10" stroke="#fff" stroke-width="2.5" fill="none"/></svg><div><b style="display:block;font-size:14px">Гарантия 10 лет</b><span style="font-size:13px;color:var(--mut)">на каркас и соединения</span></div></div></div>
+</div>
+<div class="w"><div class="usp"><div><b>Массив дуба и ясеня</b><span>без ДСП и шпона</span></div><div><b>Любой размер</b><span>шаг 5 см без доплаты</span></div><div><b>от 4 недель</b><span>срок изготовления</span></div><div><b>Доставка и сборка</b><span>по Сербии, Хорватии, Черногории</span></div></div></div>
+
+<section class="cat w" id="cat">
+ <div class="cat-h"><h2>Каталог</h2><button class="btn o mf" id="mf">Фильтры</button></div>
+ <div class="lay">
+  <aside class="flt" id="flt">
+   <div><h4>Категория</h4><div class="chk" id="fc"></div></div>
+   <div><h4>Порода и тон</h4><div class="wood" id="fw"></div></div>
+   <div class="rng"><h4>Цена до</h4><input type="range" id="fp" min="200" max="3000" step="50" value="3000"><div class="v"><span>€ 200</span><span id="fpv">€ 3 000</span></div></div>
+   <div><h4>Наличие</h4><div class="chk"><label><input type="checkbox" id="fs"> Есть в шоуруме</label></div></div>
+   <button class="btn o" id="rs">Сбросить фильтры</button><button class="btn mf" id="mfc">Показать</button>
+  </aside>
+  <div>
+   <div class="tools"><label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#857B6E" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Поиск: стол, комод, ясень…" aria-label="Поиск"></label>
+   <select class="so" id="so" aria-label="Сортировка"><option value="pop">Сначала популярные</option><option value="lo">Сначала дешевле</option><option value="hi">Сначала дороже</option><option value="new">Новинки</option></select>
+   <div class="chips" id="chips"></div><div class="cnt" id="cnt"></div></div>
+   <div class="grid" id="grid"></div><div class="none" id="none">Ничего не нашли. Попробуйте изменить фильтры — или <a href="#" id="nr">сбросьте их</a>.<br>Мы также делаем мебель по вашим эскизам.</div>
+  </div>
+ </div>
+</section>
+
+<section class="proc" id="proc"><div class="w"><h2 style="font-size:clamp(34px,4vw,56px);color:#fff">Как мы работаем</h2>
+<div class="g"><div><b>1</b><h3>Список</h3><p>Добавьте модели в «Запрос КП» — с размерами и породой.</p></div><div><b>2</b><h3>Предложение</h3><p>За 1 рабочий день пришлём КП с ценой, сроком и образцами цвета.</p></div><div><b>3</b><h3>Изготовление</h3><p>Предоплата 50%. Присылаем фото с производства каждую неделю.</p></div><div><b>4</b><h3>Доставка</h3><p>Привозим, собираем и забираем упаковку.</p></div></div></div></section>
+</main>
+<footer><div class="w"><span>© 2026 Дубрава · Крагуевац, Сербия</span><span>Демо-проект студии noise. Компания вымышленная.</span></div></footer>
+
+<div class="ov" id="ov"><div class="pm" id="pm"></div></div>
+<div class="bg" id="bg"></div>
+<aside class="dr" id="dr" aria-label="Запрос коммерческого предложения"><div class="h"><h3 style="font-size:24px">Запрос КП</h3><button class="add" id="dx" aria-label="Закрыть">×</button></div><div class="l" id="dl"></div>
+<div class="f" id="dfm"><div class="sum"><span>Ориентировочно</span><span id="dsum">€ 0</span></div><input placeholder="Имя*" required><input placeholder="Телефон или e-mail*" required><button class="btn" id="dgo">Получить КП</button><p style="font-size:12px;color:var(--mut)">Итоговая цена зависит от размеров и отделки — уточним в предложении.</p></div></aside>
+<script>
+const $=id=>document.getElementById(id);
+const WD={'Дуб натуральный':['#C9A274','#A47D52'],'Дуб копчёный':['#7A5A3E','#5C4330'],'Ясень белёный':['#E3D6C1','#C8B89E'],'Орех':['#6B4A33','#4E3524']};
+const CAT=['Столы','Стулья','Хранение','Кровати','Полки'];
+const D=[['Обеденный стол «Сава»','Столы',1450,'Дуб натуральный',1,95,0],['Стол «Морава» раздвижной','Столы',1890,'Орех',0,80,1],['Журнальный стол «Камень»','Столы',520,'Дуб копчёный',1,70,0],['Письменный стол «Тиса»','Столы',780,'Ясень белёный',1,74,1],
+['Стул «Дрина»','Стулья',240,'Дуб натуральный',1,99,0],['Стул «Ибар» с мягким сиденьем','Стулья',290,'Ясень белёный',0,72,0],['Барный стул «Тимок»','Стулья',260,'Дуб копчёный',1,60,1],
+['Комод «Ловчен»','Хранение',1120,'Орех',1,88,0],['Шкаф «Копаоник» 2-дверный','Хранение',2350,'Дуб натуральный',0,76,0],['Тумба ТВ «Златибор»','Хранение',890,'Дуб копчёный',1,84,1],['Буфет «Тара»','Хранение',1680,'Ясень белёный',0,66,0],
+['Кровать «Фрушка» 160×200','Кровати',1980,'Дуб натуральный',1,92,0],['Кровать «Дурмитор» с изголовьем','Кровати',2640,'Орех',0,70,1],['Прикроватная тумба «Шар»','Кровати',360,'Ясень белёный',1,81,0],
+['Стеллаж «Ступени»','Полки',940,'Дуб натуральный',1,77,0],['Полка настенная «Мост»','Полки',210,'Дуб копчёный',1,64,0]].map((r,i)=>({i,n:r[0],c:r[1],p:r[2],w:r[3],s:!!r[4],pop:r[5],nw:!!r[6]}));
+function pic(o,big){const [a,b]=WD[o.w];const bg='#EAE2D4';let s='';
+ if(o.c==='Столы'){const t=/Журнальный/.test(o.n);s=`<rect x="${t?150:90}" y="${t?280:210}" width="${t?300:420}" height="20" rx="4" fill="${a}"/><rect x="${t?170:110}" y="${t?300:230}" width="16" height="${t?80:150}" fill="${b}"/><rect x="${t?414:474}" y="${t?300:230}" width="16" height="${t?80:150}" fill="${b}"/>`}
+ if(o.c==='Стулья'){const br=/Барный/.test(o.n);const y0=br?160:220;s=`<rect x="230" y="${y0+60}" width="140" height="16" rx="4" fill="${/мягким/.test(o.n)?'#7C8B74':a}"/><rect x="236" y="${y0-40}" width="12" height="100" fill="${b}"/><rect x="236" y="${y0-40}" width="128" height="40" rx="6" fill="${a}"/><rect x="240" y="${y0+76}" width="12" height="${380-y0-76}" fill="${b}"/><rect x="348" y="${y0+76}" width="12" height="${380-y0-76}" fill="${b}"/>`}
+ if(o.c==='Хранение'){const tall=/Шкаф/.test(o.n),low=/Тумба ТВ/.test(o.n);const h=tall?300:low?110:190,wd=low?380:tall?220:280;const x=300-wd/2,y=370-h;
+  s=`<rect x="${x}" y="${y}" width="${wd}" height="${h}" fill="${a}"/>${tall?`<line x1="300" y1="${y}" x2="300" y2="370" stroke="${b}" stroke-width="3"/><rect x="288" y="${y+130}" width="4" height="30" fill="${b}"/><rect x="308" y="${y+130}" width="4" height="30" fill="${b}"/>`:[...Array(low?1:3)].map((_,j)=>`<rect x="${x+8}" y="${y+8+j*(h-16)/(low?1:3)}" width="${wd-16}" height="${(h-16)/(low?1:3)-6}" fill="none" stroke="${b}" stroke-width="2"/><rect x="${290}" y="${y+8+j*(h-16)/(low?1:3)+((h-16)/(low?1:3))/2-6}" width="20" height="4" fill="${b}"/>`).join('')}<rect x="${x+10}" y="370" width="10" height="16" fill="${b}"/><rect x="${x+wd-20}" y="370" width="10" height="16" fill="${b}"/>`}
+ if(o.c==='Кровати'){if(/тумба/.test(o.n))s=`<rect x="230" y="250" width="140" height="120" fill="${a}"/><rect x="240" y="262" width="120" height="44" fill="none" stroke="${b}" stroke-width="2"/><circle cx="300" cy="284" r="4" fill="${b}"/><path d="M270 250v-40h60v40" fill="#F4EFE6" opacity=".9"/>`;
+  else s=`<rect x="90" y="${/изголовьем/.test(o.n)?150:200}" width="40" height="${/изголовьем/.test(o.n)?230:180}" fill="${a}"/><rect x="120" y="290" width="400" height="50" fill="${a}"/><rect x="130" y="260" width="390" height="34" rx="8" fill="#F7F3EC"/><rect x="140" y="242" width="80" height="26" rx="10" fill="#fff"/><rect x="220" y="250" width="300" height="20" rx="6" fill="#9FB09A"/><rect x="500" y="300" width="20" height="80" fill="${b}"/>`}
+ if(o.c==='Полки'){if(/Стеллаж/.test(o.n))s=[0,1,2,3].map(j=>`<rect x="${180+j*20}" y="${120+j*70}" width="${240-j*40}" height="12" fill="${a}"/>`).join('')+`<rect x="180" y="120" width="10" height="260" fill="${b}"/><rect x="410" y="120" width="10" height="260" fill="${b}"/>`;
+  else s=`<rect x="160" y="220" width="280" height="16" fill="${a}"/><rect x="190" y="236" width="10" height="30" fill="${b}"/><rect x="400" y="236" width="10" height="30" fill="${b}"/><rect x="200" y="180" width="30" height="40" fill="#2F4A3A"/><rect x="236" y="190" width="20" height="30" fill="#B98A5A"/><circle cx="380" cy="200" r="20" fill="#9FB09A"/>`}
+ return `<svg viewBox="0 0 600 ${big?480:600}" preserveAspectRatio="xMidYMid ${big?'slice':'meet'}"><rect width="600" height="600" fill="${bg}"/><ellipse cx="300" cy="388" rx="230" ry="14" fill="#000" opacity=".06"/><g transform="translate(0 ${big?0:60})">${s}</g></svg>`}
+let F={c:new Set(),w:new Set(),p:3000,s:false,q:'',so:'pop'};
+const Q=new Map();
+$('fc').innerHTML=CAT.map(c=>`<label><input type="checkbox" value="${c}"> ${c}<span>${D.filter(d=>d.c===c).length}</span></label>`).join('');
+$('fw').innerHTML=Object.entries(WD).map(([n,[a]])=>`<button data-w="${n}"><i style="background:${a}"></i>${n}</button>`).join('');
+const fmt=n=>'€ '+n.toLocaleString('ru-RU');
+function draw(){let L=D.filter(d=>(!F.c.size||F.c.has(d.c))&&(!F.w.size||F.w.has(d.w))&&d.p<=F.p&&(!F.s||d.s)&&(!F.q||(d.n+' '+d.c+' '+d.w).toLowerCase().includes(F.q)));
+ L.sort((a,b)=>F.so==='lo'?a.p-b.p:F.so==='hi'?b.p-a.p:F.so==='new'?(b.nw-a.nw)||b.pop-a.pop:b.pop-a.pop);
+ $('grid').innerHTML=L.map(d=>`<article class="pr" data-i="${d.i}"><div class="im">${pic(d)}${d.nw?'<span class="nw">Новинка</span>':''}</div><div class="bd"><h3>${d.n}</h3><span class="m">${d.w}${d.s?' · в шоуруме':''}</span><div class="ft"><span class="p">от ${fmt(d.p)}</span><button class="add${Q.has(d.i)?' on':''}" data-a="${d.i}" aria-label="В запрос КП">${Q.has(d.i)?'✓':'+'}</button></div></div></article>`).join('');
+ $('none').style.display=L.length?'none':'block';$('cnt').textContent=`Найдено: ${L.length} из ${D.length}`;
+ const ch=[...F.c].map(c=>['c',c]).concat([...F.w].map(w=>['w',w]));if(F.p<3000)ch.push(['p','до '+fmt(F.p)]);if(F.s)ch.push(['s','в шоуруме']);if(F.q)ch.push(['q','«'+F.q+'»']);
+ $('chips').innerHTML=ch.map(([k,v])=>`<button data-k="${k}" data-v="${v}">${v} ×</button>`).join('')}
+$('fc').onchange=e=>{e.target.checked?F.c.add(e.target.value):F.c.delete(e.target.value);draw()};
+$('fw').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=b.dataset.w;F.w.has(w)?F.w.delete(w):F.w.add(w);b.classList.toggle('on');draw()};
+$('fp').oninput=e=>{F.p=+e.target.value;$('fpv').textContent=fmt(F.p);draw()};$('fs').onchange=e=>{F.s=e.target.checked;draw()};
+$('q').oninput=e=>{F.q=e.target.value.trim().toLowerCase();draw()};$('so').onchange=e=>{F.so=e.target.value;draw()};
+function reset(){F={c:new Set(),w:new Set(),p:3000,s:false,q:'',so:F.so};document.querySelectorAll('#fc input,#fs').forEach(i=>i.checked=false);document.querySelectorAll('#fw button').forEach(b=>b.classList.remove('on'));$('fp').value=3000;$('fpv').textContent=fmt(3000);$('q').value='';draw()}
+$('rs').onclick=reset;$('nr').onclick=e=>{e.preventDefault();reset()};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;
+ if(k==='c'){F.c.delete(v);document.querySelector(`#fc input[value="${v}"]`).checked=false}if(k==='w'){F.w.delete(v);document.querySelector(`#fw [data-w="${v}"]`).classList.remove('on')}
+ if(k==='p'){F.p=3000;$('fp').value=3000;$('fpv').textContent=fmt(3000)}if(k==='s'){F.s=false;$('fs').checked=false}if(k==='q'){F.q='';$('q').value=''}draw()};
+document.querySelectorAll('nav [data-c]').forEach(a=>a.onclick=()=>{reset();F.c.add(a.dataset.c);document.querySelector(`#fc input[value="${a.dataset.c}"]`).checked=true;draw()});
+$('mf').onclick=()=>$('flt').classList.add('op');$('mfc').onclick=()=>$('flt').classList.remove('op');
+/* КП */
+function addQ(i,opt){const d=D[i];if(Q.has(i)&&!opt){Q.delete(i)}else{const o=opt||{w:d.w,sz:'Стандарт',k:1};Q.set(i,{...o,price:Math.round(d.p*(o.mul||1))})}
+ $('qn').textContent=[...Q.values()].reduce((s,x)=>s+x.k,0);$('qb').classList.remove('bump');void $('qb').offsetWidth;$('qb').classList.add('bump');draw();drawQ()}
+function drawQ(){$('dl').innerHTML=Q.size?[...Q.entries()].map(([i,o])=>`<div class="ql"><div class="t">${pic({...D[i],w:o.w})}</div><div><b>${D[i].n}</b><small>${o.w} · ${o.sz}</small><div class="qty" style="margin-top:6px"><button data-m="${i}">−</button><span>${o.k}</span><button data-p="${i}">+</button></div></div><span style="font-weight:700">${fmt(o.price*o.k)}</span></div>`).join(''):'<p style="padding:40px 0;color:var(--mut);text-align:center">Список пуст. Нажмите «+» на карточке товара, чтобы добавить его в запрос.</p>';
+ $('dsum').textContent=fmt([...Q.values()].reduce((s,x)=>s+x.price*x.k,0));$('dfm').style.display=Q.size?'grid':'none'}
+$('dl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+(b.dataset.m||b.dataset.p);const o=Q.get(i);o.k+=b.dataset.p?1:-1;if(o.k<1)Q.delete(i);$('qn').textContent=[...Q.values()].reduce((s,x)=>s+x.k,0);drawQ();draw()};
+const openD=()=>{drawQ();$('dr').classList.add('op');$('bg').classList.add('op')},closeD=()=>{$('dr').classList.remove('op');$('bg').classList.remove('op')};
+$('qb').onclick=openD;$('dx').onclick=closeD;$('bg').onclick=closeD;
+$('dgo').onclick=()=>{let ok=true;$('dfm').querySelectorAll('[required]').forEach(i=>{const b=!i.value.trim();i.classList.toggle('err',b);if(b)ok=false});if(!ok)return;
+ $('dl').innerHTML=`<div style="text-align:center;padding:60px 10px"><div style="font-size:48px">✓</div><h3 style="font-size:26px;margin:10px 0">Запрос отправлен</h3><p style="color:var(--mut)">Пришлём коммерческое предложение на ${Q.size} позиций в течение рабочего дня.</p></div>`;$('dfm').style.display='none';Q.clear();$('qn').textContent=0;draw()};
+/* модалка товара */
+function openP(i){const d=D[i];let o={w:d.w,sz:'Стандарт',k:1,mul:1};
+ const SZ=d.c==='Стулья'?[['Стандарт',1]]:[['Компакт',.85],['Стандарт',1],['Увеличенный',1.2],['Свой размер',1.1]];
+ const r=()=>{$('pm').innerHTML=`<button class="x" id="px" aria-label="Закрыть">×</button><div class="im">${pic({...d,w:o.w},1)}</div><div class="in"><span style="color:var(--oak);font-weight:600;font-size:14px">${d.c}</span><h2>${d.n}</h2>
+ <div class="opt"><h4>Порода и тон</h4><div class="seg" id="pw">${Object.keys(WD).map(w=>`<button class="${w===o.w?'on':''}">${w}</button>`).join('')}</div></div>
+ ${SZ.length>1?`<div class="opt"><h4>Размер</h4><div class="seg" id="ps">${SZ.map(([s])=>`<button class="${s===o.sz?'on':''}">${s}</button>`).join('')}</div></div>`:''}
+ <table><tr><td>Материал</td><td>Массив, ${o.w.toLowerCase()}</td></tr><tr><td>Покрытие</td><td>Масло-воск Osmo</td></tr><tr><td>Срок изготовления</td><td>${d.s?'есть в шоуруме / ':''}4–6 недель</td></tr><tr><td>Гарантия</td><td>10 лет</td></tr></table>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><span class="p">от ${fmt(Math.round(d.p*o.mul))}</span><button class="btn" id="pa">${Q.has(i)?'Обновить в запросе':'Добавить в запрос КП'}</button></div></div>`;
+ $('px').onclick=()=>$('ov').classList.remove('op');
+ $('pw').onclick=e=>{const b=e.target.closest('button');if(b){o.w=b.textContent;r()}};if($('ps'))$('ps').onclick=e=>{const b=e.target.closest('button');if(b){o.sz=b.textContent;o.mul=SZ.find(s=>s[0]===o.sz)[1];r()}};
+ $('pa').onclick=()=>{addQ(i,{...o});$('ov').classList.remove('op');openD()}};r();$('ov').classList.add('op')}
+$('grid').onclick=e=>{const a=e.target.closest('[data-a]');if(a){e.stopPropagation();addQ(+a.dataset.a);return}const c=e.target.closest('.pr');if(c)openP(+c.dataset.i)};
+$('ov').onclick=e=>{if(e.target===$('ov'))$('ov').classList.remove('op')};addEventListener('keydown',e=>{if(e.key==='Escape'){$('ov').classList.remove('op');closeD()}});
+draw();
+</script>
+</body>
+</html>
