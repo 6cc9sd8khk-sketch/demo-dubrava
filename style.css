@@ -332,3 +332,10 @@ html.pl-on .k-cur,html.pl-on .k-dot{opacity:0!important}
 .d3l{position:absolute;left:0;top:0;font:700 12px Manrope;color:var(--ink);background:rgba(243,237,227,.86);padding:5px 9px;border-radius:99px;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .6s;font-variant-numeric:lining-nums tabular-nums}
 .cf-v.on3 .d3l{opacity:1}
 .fly img{width:100%;height:100%;object-fit:contain}
+
+/* ===== Редакция v4: тише, без курсивных акцентов ===== */
+:root{--cr:#ECEAE4;--cr2:#E0DDD5;--ln:#D3CFC5;--mut:#7A766D;--k-grain:0}
+h1 i,h2 i,h3 i{font-style:normal;color:inherit}
+.ey{font:500 14px/1.4 Manrope,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.mq,.h-seal,.wr .seal,.h-rings{display:none}
+.hot button{animation:none}
