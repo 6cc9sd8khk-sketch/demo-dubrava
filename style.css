@@ -296,3 +296,5 @@ html.kp-on{overflow:hidden}
 .life figcaption p,.life figcaption span{color:#b9c4bc}
 .h-st b{white-space:nowrap}
 @media (max-width:560px){.h-st{gap:16px}.h-st b{font-size:26px}}
+.life .lf figcaption b{color:#fff}
+.lf-a img{aspect-ratio:3/4;object-position:62% 40%}
