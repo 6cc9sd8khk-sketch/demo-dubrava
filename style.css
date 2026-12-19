@@ -1,14 +1,14 @@
 /* Дубрава — годовые кольца дуба как таймлайн сайта. Синий — мел столярной отбивки: им размечают. */
 :root{
-  --bg:#e6e7e1;--bg2:#dcddd5;--paper:#f1f1ec;--ink:#211e1b;--mute:#5b5852;--line:rgba(33,30,27,.16);
+  --bg:#F3EDE3;--bg2:#E9E0D1;--paper:#FBF7F0;--ink:#24201B;--mute:#6f665a;--line:rgba(36,32,27,.16);--gr:#1F3328;--gr2:#2B4536;--oak:#B8834F;--oak2:#D9B686;
   --chalk:#2c5fd3;--chalk-d:#2149a8;--bark:#29221c;--wood:#9a6c43;
   --pad:clamp(20px,5vw,72px);--max:1320px;
-  --serif:'Old Standard TT',Georgia,'Times New Roman',serif;--sans:'Arsenal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.045;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
 img,svg{display:block;max-width:100%}
@@ -22,8 +22,9 @@ section{scroll-margin-top:64px}
 .skip:focus{left:8px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-h1,h2,h3{font-family:var(--serif);font-weight:400}
-h2{font-size:clamp(36px,4.4vw,66px);line-height:1.04;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--serif);font-weight:500}
+h1 i,h2 i{font-style:italic;color:var(--oak)}
+h2{font-size:clamp(42px,5vw,78px);line-height:.98;letter-spacing:-.01em}
 .hd2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
 .hd2 p{max-width:30em;color:var(--mute)}
 .nt{margin-top:10px;font-size:15px;color:var(--mute)}
@@ -34,7 +35,7 @@ h2{font-size:clamp(36px,4.4vw,66px);line-height:1.04;letter-spacing:-.01em}
 .btn-o:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
 /* ---------- шапка ---------- */
-.hd{position:fixed;inset:0 0 auto;z-index:50;height:64px;display:flex;align-items:center;gap:36px;padding:0 var(--pad);background:rgba(230,231,225,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.hd{position:fixed;inset:0 0 auto;z-index:50;height:64px;display:flex;align-items:center;gap:36px;padding:0 var(--pad);background:rgba(243,237,227,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
 .hd.sc{border-bottom-color:var(--line)}
 .logo{margin-right:auto;font-family:var(--serif);font-weight:700;font-size:26px;text-decoration:none;letter-spacing:.01em}
 .nav{display:flex;gap:28px}
@@ -49,7 +50,7 @@ h2{font-size:clamp(36px,4.4vw,66px);line-height:1.04;letter-spacing:-.01em}
 /* ---------- первый экран ---------- */
 .hero{position:relative;overflow-x:clip;min-height:100svh;max-width:1600px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;padding:64px 0 0 var(--pad)}
 .hero-t{position:relative;z-index:2;padding:40px 0}
-.hero h1{font-size:clamp(52px,6.6vw,108px);line-height:.98;letter-spacing:-.02em}
+.hero h1{font-size:clamp(60px,7.6vw,128px);line-height:.9;letter-spacing:-.015em}
 .lead{max-width:27em;margin-top:28px;font-size:clamp(18px,1.35vw,20px);color:var(--mute)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .hero-n{margin-top:36px;font-size:15px;color:var(--mute)}
@@ -270,3 +271,28 @@ html.kp-on{overflow:hidden}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:0s!important}
 }
+
+/* смесь со старой версией: крем, Cormorant, зелёный, фото стула в арке рядом со спилом */
+.ey{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--oak);margin-bottom:22px}
+.btn{background:var(--gr);border-color:var(--gr);color:var(--paper)}
+.btn:hover{background:var(--gr2);border-color:var(--gr2)}
+.h-st{display:flex;gap:40px;margin-top:44px}
+.h-st b{display:block;font:500 44px/1 var(--serif);font-variant-numeric:lining-nums}
+.h-st span{font-size:13px;color:var(--mute)}
+.h-fr{position:absolute;right:4%;bottom:2%;width:34%;aspect-ratio:4/5.4;border-radius:999px 999px 24px 24px;overflow:hidden;background:var(--bg2);box-shadow:0 0 0 10px var(--bg),0 40px 60px -30px rgba(36,32,27,.55);z-index:2}
+.h-fr img{width:100%;height:100%;object-fit:cover;object-position:40% 60%}
+.hero-s figcaption{background:transparent}
+.btn-o{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-o:hover{background:var(--ink);color:var(--paper)}
+.life{background:var(--gr);color:var(--paper)}
+.life h2{color:#fff}
+.life p{color:#c3cdc5}
+.ft{background:var(--gr)}
+@media (max-width:900px){
+ .h-st{gap:22px;margin-top:30px}.h-st b{font-size:32px}
+ .h-fr{width:40%;right:12%;bottom:24vw}
+}
+.life figcaption,.life figcaption *,.life h3{color:#e9e4da}
+.life figcaption p,.life figcaption span{color:#b9c4bc}
+.h-st b{white-space:nowrap}
+@media (max-width:560px){.h-st{gap:16px}.h-st b{font-size:26px}}
