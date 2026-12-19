@@ -3,126 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Дубрава — мебель из массива дуба на заказ</title>
-<meta name="description" content="Мастерская под Костромой с 1998 года: столы, стулья, кровати и шкафы из массива дуба, ясеня и ореха под ваш размер. Конструктор стола и запрос КП онлайн.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-16 -16 32 32%22%3E%3Ccircle r=%2216%22 fill=%22%231F3328%22/%3E%3Cg fill=%22none%22 stroke=%22%23D9B686%22 stroke-width=%221.4%22%3E%3Ccircle r=%2210%22/%3E%3Ccircle r=%226%22/%3E%3Ccircle r=%222.2%22/%3E%3C/g%3E%3C/svg%3E">
+<title>Дубрава — мебель из массива дуба под ваш размер, Кострома</title>
+<meta name="description" content="Столы, стулья, кровати и шкафы из массива дуба, ясеня и ореха. Любой размер с шагом 5 см, коммерческое предложение за один рабочий день. Мастерская под Костромой с 1998 года.">
+<meta name="theme-color" content="#e6e7e1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="js/kit.css?v=3">
-<link rel="stylesheet" href="style.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Arsenal:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23b07f50'/%3E%3Cg fill='none' stroke='%237a5433' stroke-width='1.2'%3E%3Ccircle cx='15.5' cy='16.5' r='3'/%3E%3Ccircle cx='15.5' cy='16.5' r='6.5'/%3E%3Ccircle cx='15.8' cy='16.3' r='10'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%232c5fd3' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="img/oak-slice.webp" as="image" type="image/webp" media="(min-width: 861px)">
+<link rel="preload" href="img/oak-slice-s.webp" as="image" type="image/webp" media="(max-width: 860px)">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
-<div class="pl" aria-hidden="true"><div class="pl-in"><svg viewBox="-90 -90 180 180"></svg><div class="pl-n"><b>1998</b><small>Мастерская<br>под Костромой</small></div></div></div>
-<div class="k-bar"></div><div class="k-grain"></div>
-<div class="plane" aria-hidden="true"><svg viewBox="0 0 120 60"><path d="M8 44h104l-6 10H14z" fill="#B8834F" stroke="#24201B" stroke-width="1.5"/><path d="M14 44V30c0-4 3-6 7-6h60c4 0 6 2 6 6v14" fill="#D9B686" stroke="#24201B" stroke-width="1.5"/><path d="M70 24c0-10 6-18 16-18 7 0 11 5 11 11 0 4-2 7-5 7" fill="none" stroke="#24201B" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="20" r="7" fill="#1F3328"/><path d="M48 44l10-22" stroke="#7d8a8f" stroke-width="5"/></svg></div>
+<a class="skip" href="#main">К содержанию</a>
 
-<header class="hd" id="hd"><a class="logo" href="#top"><svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle r="14.5"/><path d="M0-10.5C6-10 10.5-5.5 10-.5S5 10 -1 10-10.5 5-10 0-5-10 0-10.5Z"/><path d="M0-6.5C3.5-6.2 6.2-3.2 6-.2S3 6 -.5 6-6.3 3-6 0-3-6.3 0-6.5Z"/><circle r="2.2"/></g></svg>Дубрава</a>
-<nav class="nav"><a href="#plane">Порода</a><a href="#cfg">Стол под размер</a><a href="#cat">Каталог</a><a href="#look">Интерьеры</a><a href="#how">Как заказать</a></nav>
-<button class="qb" id="qb" type="button"><span>Запрос КП</span><b id="qn">0</b></button>
-<button class="bg" id="bg" type="button" aria-label="Меню" aria-expanded="false"><i></i><i></i></button></header>
-<div class="mn" id="mn"><nav><a href="#plane">Порода</a><a href="#cfg">Стол под размер</a><a href="#cat">Каталог</a><a href="#look">Интерьеры</a><a href="#how">Как заказать</a></nav><p>Кострома · +7 494 000-00-00</p></div>
+<header class="hd" id="hd">
+  <a class="logo" href="#top">Дубрава</a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#koltsa">Кольца</a>
+    <a href="#stol">Стол под размер</a>
+    <a href="#katalog">Каталог</a>
+    <a href="#zakaz">Как заказать</a>
+  </nav>
+  <button class="qb" id="qb" type="button" aria-haspopup="dialog">Запрос КП <b id="qn">0</b></button>
+</header>
 
-<main id="top">
-<section class="hero w">
- <div>
-  <p class="ey">Мастерская под Костромой · с 1998</p>
-  <h1>Мебель, которая <i>переживёт</i> моду</h1>
-  <p class="ld">Столы, стулья, кровати и шкафы из цельного дуба, ясеня и ореха. Каждую модель делаем под ваш размер — и присылаем КП за один рабочий день.</p>
-  <div class="h-b"><a class="btn" href="#cfg">Собрать стол</a><a class="btn o" href="#cat">Каталог</a></div>
-  <div class="h-st"><div><b>10 лет</b><span>гарантия на каркас</span></div><div><b>5 см</b><span>шаг размера без доплаты</span></div><div><b>4 недели</b><span>от заказа до сборки</span></div></div>
- </div>
- <div class="h-pic">
-  <div class="h-rings"></div>
-  <div class="h-fr"><img src="img/p0.webp" alt="Стул «Кама» из массива дуба у круглого стола" fetchpriority="high"></div>
-  <div class="hot"><button type="button" aria-label="Стул «Кама»"></button><div class="hot-c"><div><b>Стул «Кама»</b><span>Дуб натуральный · € 240</span></div><button type="button" class="add" aria-label="Добавить в запрос КП">+</button></div></div>
-  <div class="h-seal"><svg viewBox="0 0 150 150"><defs><path id="spa" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text><textPath href="#spa">ГАРАНТИЯ 10 ЛЕТ · КАРКАС И СОЕДИНЕНИЯ · </textPath></text></svg><b>10</b></div>
- </div>
-</section>
+<main id="main">
 
-<div class="mq" data-marquee data-speed="40"><div class="mq-t"><div><span>Массив дуба и ясеня — без ДСП и шпона</span><svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle r="14.5"/><path d="M0-10.5C6-10 10.5-5.5 10-.5S5 10 -1 10-10.5 5-10 0-5-10 0-10.5Z"/><path d="M0-6.5C3.5-6.2 6.2-3.2 6-.2S3 6 -.5 6-6.3 3-6 0-3-6.3 0-6.5Z"/><circle r="2.2"/></g></svg><span>Любой размер с шагом 5 см</span><svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle r="14.5"/><path d="M0-10.5C6-10 10.5-5.5 10-.5S5 10 -1 10-10.5 5-10 0-5-10 0-10.5Z"/><path d="M0-6.5C3.5-6.2 6.2-3.2 6-.2S3 6 -.5 6-6.3 3-6 0-3-6.3 0-6.5Z"/><circle r="2.2"/></g></svg><span>Гарантия 10 лет</span><svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle r="14.5"/><path d="M0-10.5C6-10 10.5-5.5 10-.5S5 10 -1 10-10.5 5-10 0-5-10 0-10.5Z"/><path d="M0-6.5C3.5-6.2 6.2-3.2 6-.2S3 6 -.5 6-6.3 3-6 0-3-6.3 0-6.5Z"/><circle r="2.2"/></g></svg><span>От 4 недель</span><svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle r="14.5"/><path d="M0-10.5C6-10 10.5-5.5 10-.5S5 10 -1 10-10.5 5-10 0-5-10 0-10.5Z"/><path d="M0-6.5C3.5-6.2 6.2-3.2 6-.2S3 6 -.5 6-6.3 3-6 0-3-6.3 0-6.5Z"/><circle r="2.2"/></g></svg><span>Доставка по всей России</span><svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle r="14.5"/><path d="M0-10.5C6-10 10.5-5.5 10-.5S5 10 -1 10-10.5 5-10 0-5-10 0-10.5Z"/><path d="M0-6.5C3.5-6.2 6.2-3.2 6-.2S3 6 -.5 6-6.3 3-6 0-3-6.3 0-6.5Z"/><circle r="2.2"/></g></svg></div><div aria-hidden="true"><span>Массив дуба и ясеня — без ДСП и шпона</span><svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle r="14.5"/><path d="M0-10.5C6-10 10.5-5.5 10-.5S5 10 -1 10-10.5 5-10 0-5-10 0-10.5Z"/><path d="M0-6.5C3.5-6.2 6.2-3.2 6-.2S3 6 -.5 6-6.3 3-6 0-3-6.3 0-6.5Z"/><circle r="2.2"/></g></svg><span>Любой размер с шагом 5 см</span><svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle r="14.5"/><path d="M0-10.5C6-10 10.5-5.5 10-.5S5 10 -1 10-10.5 5-10 0-5-10 0-10.5Z"/><path d="M0-6.5C3.5-6.2 6.2-3.2 6-.2S3 6 -.5 6-6.3 3-6 0-3-6.3 0-6.5Z"/><circle r="2.2"/></g></svg><span>Гарантия 10 лет</span><svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle r="14.5"/><path d="M0-10.5C6-10 10.5-5.5 10-.5S5 10 -1 10-10.5 5-10 0-5-10 0-10.5Z"/><path d="M0-6.5C3.5-6.2 6.2-3.2 6-.2S3 6 -.5 6-6.3 3-6 0-3-6.3 0-6.5Z"/><circle r="2.2"/></g></svg><span>От 4 недель</span><svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle r="14.5"/><path d="M0-10.5C6-10 10.5-5.5 10-.5S5 10 -1 10-10.5 5-10 0-5-10 0-10.5Z"/><path d="M0-6.5C3.5-6.2 6.2-3.2 6-.2S3 6 -.5 6-6.3 3-6 0-3-6.3 0-6.5Z"/><circle r="2.2"/></g></svg><span>Доставка по всей России</span><svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle r="14.5"/><path d="M0-10.5C6-10 10.5-5.5 10-.5S5 10 -1 10-10.5 5-10 0-5-10 0-10.5Z"/><path d="M0-6.5C3.5-6.2 6.2-3.2 6-.2S3 6 -.5 6-6.3 3-6 0-3-6.3 0-6.5Z"/><circle r="2.2"/></g></svg></div></div></div>
-
-<section class="rg dk" id="rings">
- <div class="rg-in">
-  <div class="rg-l"><p class="ey">Откуда берётся стол</p><h2>Дубу нужно <i>80 лет</i>, чтобы стать мебелью</h2><div class="rg-age"><b id="age">0</b><span>лет этому дубу</span></div></div>
-  <div class="rg-sv" id="rgs"></div>
-  <div class="rg-r"><div class="rg-cap"></div></div>
- </div>
- <div class="rg-bar"><i></i></div>
- <div class="rg-end"><h3>Дуб рос 80 лет.<br><i>Ваш стол будет готов через 4 недели.</i></h3><p>Сушим доски полгода, режем, строгаем и собираем вручную — в Костроме.</p></div>
-</section>
-
-<section class="pn w" id="plane">
- <div>
-  <p class="ey">Порода и обработка</p>
-  <h2>Проведите <i>рубанком</i></h2>
-  <p class="ld">Каждую доску мы строгаем четыре раза и покрываем маслом с воском. Попробуйте сами: проведите курсором по доске. Выберите породу, чтобы увидеть её рисунок.</p>
-  <div class="sp"></div>
- </div>
- <div class="bd" id="bd" data-xh><canvas id="cS" aria-hidden="true"></canvas><canvas id="cR" role="img" aria-label="Необработанная доска: проведите курсором, чтобы обстрогать её"></canvas>
-  <span class="bd-hint">Проведите по доске ⟷</span>
-  <div class="bd-ok"><b>Гладко.</b> Так выглядит доска после четырёх проходов и масла с воском.</div>
-  <div class="bd-h"><span>Обработано</span><b><span id="pct">0</span>%</b></div></div>
-</section>
-
-<section class="cf" id="cfg"><div class="w">
- <div class="cf-h"><div><p class="ey">Конструктор</p><h2>Стол <i>под ваш</i> размер</h2></div><p>Длина и ширина — с шагом 5 см, без доплаты. Цена считается сразу, точную пришлём в КП за один рабочий день.</p></div>
- <div class="cf-g">
-  <div class="cf-v" data-cur="Вращайте"><canvas id="t3" aria-label="3D-модель стола: потяните, чтобы повернуть"></canvas><svg id="tv" viewBox="0 0 800 560" role="img" aria-label="Схема стола с размерами"></svg><div class="cf-tag"><span id="seats">6 мест</span><span id="ctg"></span></div></div>
-  <div class="cf-c">
-   <div><h4>Длина <b id="lv">200 см</b></h4><input class="rng" id="cl" type="range" min="120" max="300" step="5" value="200" aria-label="Длина стола, см"></div>
-   <div><h4>Ширина <b id="wv">90 см</b></h4><input class="rng" id="cwd" type="range" min="70" max="110" step="5" value="90" aria-label="Ширина стола, см"></div>
-   <div><h4>Порода</h4><div class="sw" id="cw"></div><p class="sw-n" id="cwn"></p></div>
-   <div><h4>Ножки</h4><div class="lg2" id="clg"><label><input type="radio" name="clg" value="Прямые" checked><span><svg viewBox="0 0 44 30"><rect x="3" y="6" width="38" height="4" rx="1"/><rect x="8" y="10" width="3" height="18"/><rect x="33" y="10" width="3" height="18"/></svg>Прямые</span></label><label><input type="radio" name="clg" value="Трапеция"><span><svg viewBox="0 0 44 30"><rect x="3" y="6" width="38" height="4" rx="1"/><path d="M8 28L13 10M36 28L31 10" fill="none" stroke-width="2.4"/></svg>Трапеция</span></label><label><input type="radio" name="clg" value="Опоры"><span><svg viewBox="0 0 44 30"><rect x="3" y="6" width="38" height="4" rx="1"/><rect x="7" y="10" width="5" height="18"/><rect x="32" y="10" width="5" height="18"/></svg>Опоры</span></label></div></div>
-   <div class="cf-p"><div><small>Ориентировочно</small><b id="cp">€ 0</b></div><button class="btn" id="cadd" type="button">В запрос КП <i>+</i></button></div>
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="hero-t">
+    <h1 id="h1">Мода пройдёт.<br>Дуб — нет.</h1>
+    <p class="lead">Столы, стулья, кровати и&nbsp;шкафы из&nbsp;массива дуба, ясеня и&nbsp;ореха. Делаем любой размер с&nbsp;шагом 5&nbsp;см без доплаты. Коммерческое предложение пришлём за&nbsp;один рабочий день.</p>
+    <div class="cta">
+      <a class="btn" href="#stol">Собрать стол</a>
+      <a class="btn btn-o" href="#katalog">Каталог</a>
+    </div>
+    <p class="hero-n">Мастерская под&nbsp;Костромой, с&nbsp;1998 года</p>
   </div>
- </div>
-</div></section>
-
-<section class="ct w" id="cat">
- <div class="ct-h"><div><p class="ey">Каталог мастерской</p><h2>Шестнадцать <i>моделей</i></h2></div><p style="max-width:380px;color:var(--mut)">Любую изготовим под ваш размер и в любой из четырёх пород. Делаем мебель и по вашим эскизам.</p></div>
- <div class="ct-bar"><div class="chips" id="chips"></div><label class="so">Сортировка<select id="so"><option value="pop">Сначала популярные</option><option value="lo">Сначала дешевле</option><option value="hi">Сначала дороже</option><option value="new">Новинки</option></select></label></div>
- <div class="grid" id="grid"></div>
+  <figure class="hero-s">
+    <svg class="slice" id="heroS" viewBox="-160 -160 1720 1720" role="img" aria-label="Спил дуба: 80 годовых колец. Отмечены 1946 год, когда вырос дубок, 1998 год, когда открылась мастерская, и 2026 год — ваш стол.">
+      <image class="sl-img" width="1400" height="1400"/>
+      <g id="heroM"></g>
+    </svg>
+    <figcaption>Этому дубу 80 лет. Одно кольцо — один год. Ниже пройдём их все.</figcaption>
+  </figure>
 </section>
 
-<section class="lk dk" id="look">
- <div class="lk-h w"><div><p class="ey">В интерьере</p><h2>Как живёт <i>наша</i> мебель</h2></div><div><p>Фото от клиентов — из квартир и домов Москвы, Петербурга и Костромы.</p><div class="lk-a" style="margin-top:22px"><button type="button" data-d="-1" aria-label="Назад">←</button><button type="button" data-d="1" aria-label="Вперёд">→</button></div></div></div>
- <div class="lk-t" data-cur="Тяните"><figure><img src="img/p12.webp" alt="Стул «Ока» в интерьере, Кострома · одобрено котом" loading="lazy" draggable="false"><figcaption><span>Стул «Ока»<small>Кострома · одобрено котом</small></span><button type="button" class="add" data-a="5" aria-label="Добавить в запрос КП">+</button></figcaption></figure><figure><img src="img/p17.webp" alt="Журнальный стол «Камень» в интерьере, Санкт-Петербург" loading="lazy" draggable="false"><figcaption><span>Журнальный стол «Камень»<small>Санкт-Петербург</small></span><button type="button" class="add" data-a="2" aria-label="Добавить в запрос КП">+</button></figcaption></figure><figure><img src="img/p26.webp" alt="Кровать «Байкал» в интерьере, Карелия, дом у озера" loading="lazy" draggable="false"><figcaption><span>Кровать «Байкал»<small>Карелия, дом у озера</small></span><button type="button" class="add" data-a="12" aria-label="Добавить в запрос КП">+</button></figcaption></figure><figure><img src="img/p23.webp" alt="Стол «Волга» раздвижной в интерьере, Москва, Хамовники" loading="lazy" draggable="false"><figcaption><span>Стол «Волга» раздвижной<small>Москва, Хамовники</small></span><button type="button" class="add" data-a="1" aria-label="Добавить в запрос КП">+</button></figcaption></figure><figure><img src="img/p0.webp" alt="Стул «Кама» в интерьере, Москва, Патриаршие" loading="lazy" draggable="false"><figcaption><span>Стул «Кама»<small>Москва, Патриаршие</small></span><button type="button" class="add" data-a="4" aria-label="Добавить в запрос КП">+</button></figcaption></figure><figure><img src="img/p21.webp" alt="Тумба ТВ «Валдай» в интерьере, Санкт-Петербург, Петроградка" loading="lazy" draggable="false"><figcaption><span>Тумба ТВ «Валдай»<small>Санкт-Петербург, Петроградка</small></span><button type="button" class="add" data-a="9" aria-label="Добавить в запрос КП">+</button></figcaption></figure><figure><img src="img/p6.webp" alt="Полка «Мост» в интерьере, Ярославль" loading="lazy" draggable="false"><figcaption><span>Полка «Мост»<small>Ярославль</small></span><button type="button" class="add" data-a="15" aria-label="Добавить в запрос КП">+</button></figcaption></figure></div>
+<section class="rg" id="koltsa" aria-labelledby="rgH">
+  <div class="rg-pin">
+    <div class="rg-fig" aria-hidden="true">
+      <svg class="slice" id="rgS" viewBox="0 0 1400 1400">
+        <g id="rgZ"><image class="sl-img" width="1400" height="1400"/><g id="rgM"></g></g>
+      </svg>
+    </div>
+    <div class="rg-t">
+      <h2 id="rgH">От жёлудя до&nbsp;внуков</h2>
+      <p class="rg-y" aria-hidden="true"><b id="rgY">1946</b><span id="rgA">дубу меньше года</span></p>
+      <div class="rg-m" id="rgCur" aria-hidden="true"><h3></h3><p></p></div>
+      <div class="rg-rail" aria-hidden="true"><i><b id="rgR"></b></i><span style="left:0">1946</span><span style="left:44.44%">2026</span><span style="left:100%">2126</span></div>
+      <ol class="vh" id="rgList"></ol>
+    </div>
+  </div>
 </section>
 
-<section class="hw w" id="how">
- <div class="hw-h"><div><p class="ey">Без звонков и замеров</p><h2>Как <i>заказать</i></h2></div><p>Соберите список прямо на сайте — мы ответим письменно, с ценой и сроком. Встреча в шоуруме — по желанию.</p></div>
- <div class="st4"><article><b>01</b><h3>Список</h3><p>Добавьте модели в «Запрос КП» или соберите стол под свой размер.</p><small>5 минут</small></article><article><b>02</b><h3>Предложение</h3><p>Пришлём КП с ценой, сроком и образцами цвета — на почту или в Telegram.</p><small>1 рабочий день</small></article><article><b>03</b><h3>Изготовление</h3><p>Предоплата 50%. Каждую неделю присылаем фото из мастерской.</p><small>от 4 недель</small></article><article><b>04</b><h3>Доставка</h3><p>Привозим, собираем и забираем упаковку. Остаток — после сборки.</p><small>по всему региону</small></article></div>
- <div class="wr"><div class="seal"><svg viewBox="0 0 150 150"><defs><path id="spb" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text><textPath href="#spb">МАССИВ · ШИП-ПАЗ · МАСЛО С ВОСКОМ · </textPath></text></svg><b>10</b></div><div><h3>Гарантия <i>10 лет</i> на каркас и соединения</h3><p>Если шип разошёлся или ящик перекосило — приедем и исправим бесплатно. Через год обновим масляное покрытие.</p></div><button class="btn" type="button" onclick="document.getElementById('qb').click()">Открыть запрос</button></div>
+<section class="cfg" id="stol" aria-labelledby="cfH">
+  <div class="wrap hd2">
+    <h2 id="cfH">Стол под ваш размер</h2>
+    <p>Длина и ширина — с&nbsp;шагом 5&nbsp;см, без доплаты. Все доски столешницы берём из&nbsp;одного ствола, чтобы рисунок совпал. Точную цену пришлём в&nbsp;КП за&nbsp;один рабочий день.</p>
+  </div>
+  <div class="wrap cfg-g">
+    <figure class="cfg-v"><svg id="tv" viewBox="0 0 800 660" role="img" aria-label="Чертёж стола"></svg></figure>
+    <form class="cfg-o" id="cfgF" novalidate>
+      <div class="rng"><label for="cl">Длина</label><output id="lv" for="cl">200 см</output><input type="range" id="cl" min="120" max="300" step="5" value="200"></div>
+      <div class="rng"><label for="cwd">Ширина</label><output id="wv" for="cwd">90 см</output><input type="range" id="cwd" min="70" max="120" step="5" value="90"></div>
+      <fieldset><legend>Порода</legend><div class="ch" id="cwood"></div><p class="nt" id="wn"></p></fieldset>
+      <fieldset><legend>Ножки</legend><div class="ch" id="clg"></div></fieldset>
+      <div class="sum">
+        <p class="sum-t"><span id="seats">6 мест</span><span>ориентировочно <b id="cp">0 ₽</b></span></p>
+        <button class="btn" type="button" id="cadd">Добавить в запрос КП</button>
+      </div>
+    </form>
+  </div>
 </section>
+
+<section class="cat" id="katalog" aria-labelledby="ctH">
+  <div class="wrap hd2">
+    <h2 id="ctH">Каталог мастерской</h2>
+    <p>Шестнадцать моделей. Любую сделаем под ваш размер и&nbsp;в&nbsp;любой из&nbsp;четырёх пород. По&nbsp;вашему эскизу — тоже.</p>
+  </div>
+  <div class="wrap cat-bar">
+    <div class="chips" id="chips" role="group" aria-label="Тип мебели"></div>
+    <label class="sort">Сначала
+      <select id="so"><option value="pop">популярные</option><option value="lo">дешевле</option><option value="hi">дороже</option><option value="new">новинки</option></select>
+    </label>
+  </div>
+  <div class="wrap grid" id="grid" aria-live="polite"></div>
+</section>
+
+<section class="life" aria-labelledby="lfH">
+  <div class="wrap hd2">
+    <h2 id="lfH">Годы в&nbsp;семье</h2>
+    <p>Фото от&nbsp;клиентов. Мебель стареет, как дуб: темнеет, рисунок становится глубже, а&nbsp;соединения не&nbsp;расходятся.</p>
+  </div>
+  <div class="wrap life-g">
+    <figure class="lf lf-a"><img src="img/life-1.webp" width="1100" height="1661" alt="Деревянный стул у круглого стола, на столе чашка" loading="lazy" decoding="async"><figcaption><b>15 лет</b>Стул «Кама» и&nbsp;круглый стол, Москва. Дубу, из&nbsp;которого их сделали, было бы уже 106.</figcaption></figure>
+    <figure class="lf lf-b"><img src="img/life-2.webp" width="1100" height="733" alt="Кот лежит на деревянном стуле" loading="lazy" decoding="async"><figcaption><b>9 лет</b>Стул «Ока», Кострома. Одобрено котом.</figcaption></figure>
+    <figure class="lf lf-c"><img src="img/life-3.webp" width="1100" height="1466" alt="Спальня с деревянной стеной и кроватью" loading="lazy" decoding="async"><figcaption><b>18 лет</b>Кровать «Алтай», дом в&nbsp;Карелии. Масло обновляли дважды.</figcaption></figure>
+  </div>
+</section>
+
+<section class="ord" id="zakaz" aria-labelledby="orH">
+  <div class="wrap hd2">
+    <h2 id="orH">Как заказать</h2>
+    <p>Без звонков и&nbsp;замеров: отвечаем письменно, с&nbsp;ценой и&nbsp;сроком. Встреча в&nbsp;шоуруме — если хотите.</p>
+  </div>
+  <div class="wrap">
+    <ol class="steps">
+      <li><span class="st-n">1</span><h3>Список</h3><p class="st-t">5 минут</p><p>Добавьте модели в&nbsp;запрос КП или соберите стол под свой размер.</p></li>
+      <li><span class="st-n">2</span><h3>Предложение</h3><p class="st-t">1 рабочий день</p><p>Пришлём КП с&nbsp;ценой, сроком и&nbsp;образцами цвета на&nbsp;почту или в&nbsp;Telegram.</p></li>
+      <li><span class="st-n">3</span><h3>Мастерская</h3><p class="st-t">от 4 недель</p><p>Предоплата 50&nbsp;%. Каждую пятницу присылаем фото: как продвигается ваш заказ.</p></li>
+      <li><span class="st-n">4</span><h3>Доставка</h3><p class="st-t">по всей России</p><p>Привозим, собираем, забираем упаковку. Остаток оплаты — после сборки.</p></li>
+    </ol>
+    <div class="gar">
+      <p class="gar-b">10 лет гарантии на&nbsp;каркас и&nbsp;соединения. Для дуба это десять колец.</p>
+      <div>
+        <p>Если шип разошёлся или ящик перекосило — приедем и&nbsp;исправим бесплатно. Через год после покупки обновим масло.</p>
+        <button class="btn" type="button" data-kp>Открыть запрос КП</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer class="ft"><div class="w">
- <div class="ft-t">
-  <div><h3>Мебель из массива — <i>под ваш размер</i></h3><a class="btn lt" href="#cfg" style="margin-top:30px">Собрать стол</a></div>
-  <div><h4>Мастерская</h4><p>Кострома, ул. Лесная, 00<br>Пн–Сб, 9:00–18:00</p></div>
-  <div><h4>Шоурум</h4><p>Москва, Китай-город<br>по записи</p></div>
-  <div><h4>Связь</h4><p><a href="tel:+74940000000">+7 494 000-00-00</a><br><a href="mailto:hello@dubrava.example">hello@dubrava.example</a></p></div>
- </div>
- <div class="ft-big" aria-hidden="true"><span>Д</span><span>у</span><span>б</span><span>р</span><span>а</span><span>в</span><span>а</span></div>
- <div class="ft-b"><span>© 2026 Дубрава · Кострома</span><span>Демо-проект студии noise. Компания вымышленная.</span><a href="#top">Наверх ↑</a></div>
-</div></footer>
+<footer class="ft">
+  <div class="wrap">
+    <p class="ft-big">Мода пройдёт.<br>Дуб — нет.</p>
+    <div class="ft-c">
+      <div><h3>Мастерская</h3><p>Кострома, ул.&nbsp;Лесная, 14<br>Пн–Сб, 9:00–18:00</p></div>
+      <div><h3>Шоурум</h3><p>Москва, Китай-город<br>по&nbsp;записи</p></div>
+      <div><h3>Связь</h3><p><a href="tel:+74940000000">+7 494 000-00-00</a><br><a href="mailto:hello@dubrava.example">hello@dubrava.example</a></p></div>
+    </div>
+    <div class="ft-r">
+      <span>© 2026 Дубрава, Кострома</span>
+      <span>Демо-проект студии noise. Компания вымышленная.</span>
+      <span>Фото интерьеров: StockSnap, CC0. Модели: Poly Haven, CC0. Спил дуба нарисован в&nbsp;коде.</span>
+      <a href="#top">Наверх</a>
+    </div>
+  </div>
+</footer>
 
-<div class="ov"></div>
-<aside class="kp" aria-label="Запрос коммерческого предложения">
- <div class="kp-h"><h3>Запрос КП</h3><button class="kp-x" type="button" aria-label="Закрыть">×</button></div>
- <div class="kp-l" id="kpl"></div>
- <form class="kp-f" id="kpf" novalidate>
-  <div class="kp-t"><span>Ориентировочно</span><b id="kpt">€ 0</b></div>
-  <input name="n" placeholder="Ваше имя" autocomplete="name" aria-label="Ваше имя">
-  <input name="c" placeholder="Телефон, Telegram или почта" autocomplete="tel" aria-label="Телефон, Telegram или почта">
-  <button class="btn" type="submit">Получить КП за 1 день</button>
-  <small>Итоговая цена зависит от размеров и отделки — уточним в предложении.</small>
- </form>
- <div class="kp-ok"><p class="ey" style="justify-content:center">Запрос отправлен</p><h3>Спасибо, <span id="kpn"></span>!</h3><p>Пришлём коммерческое предложение с ценой, сроком и образцами цвета в течение рабочего дня.</p><button class="btn o" id="kpa" type="button" style="margin-top:26px">Готово</button></div>
+<div class="ov" id="ov" hidden></div>
+<aside class="kp" id="kp" role="dialog" aria-modal="true" aria-labelledby="kpH" hidden>
+  <div class="kp-h"><h2 id="kpH">Запрос КП</h2><button class="kp-x" id="kpX" type="button" aria-label="Закрыть">×</button></div>
+  <div class="kp-l" id="kpl"></div>
+  <form class="kp-f" id="kpf" novalidate>
+    <p class="kp-t">Ориентировочно <b id="kpt">0 ₽</b></p>
+    <label class="fld">Имя<input name="n" autocomplete="name" required></label>
+    <label class="fld">Телефон или Telegram<input name="c" autocomplete="tel" required></label>
+    <label class="fld">Комментарий<textarea name="m" rows="2" placeholder="Например: стол в гостиную, доставка в Ярославль"></textarea></label>
+    <p class="err" id="kpe" role="alert"></p>
+    <button class="btn" type="submit">Получить КП за 1 день</button>
+    <p class="nt">Итоговая цена зависит от&nbsp;размеров и&nbsp;отделки, уточним в&nbsp;предложении.</p>
+  </form>
+  <div class="kp-ok" id="kpok" hidden tabindex="-1">
+    <p class="kp-okh">Запрос отправлен</p>
+    <p id="kpokT"></p>
+    <button class="btn btn-o" type="button" id="kpDone">Готово</button>
+  </div>
 </aside>
 
-<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/SplitText.min.js"></script><script src="js/lenis.min.js"></script><script src="js/kit.js?v=4"></script>
-<script src="app.js?v=4"></script>
-<script type="module" src="js/table3d.js?v=2"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

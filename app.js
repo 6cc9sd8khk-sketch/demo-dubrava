@@ -1,262 +1,261 @@
-/* ДУБРАВА v2 */
+/* Дубрава — годовые кольца дуба как таймлайн сайта.
+   Спил нарисован в коде (img/oak-slice.webp, 80 колец: 1946–2025, узкие кольца 1972 и 2010).
+   Здесь та же геометрия колец: метки мелом ложатся ровно на нужное кольцо. */
 (()=>{
-const {$,$$,reduce,fine}=Kit;Kit.hold=!reduce;
-const fmt=n=>'€ '+Math.round(n).toLocaleString('ru-RU');
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOB=()=>matchMedia('(max-width: 860px)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rub=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽';
+const plur=(n,f)=>{const a=Math.abs(n)%100,b=a%10;return f[a>10&&a<20?2:b>1&&b<5?1:b===1?0:2]};
+const YRS=['год','года','лет'];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-/* ── шум и породы ── */
-const perm=new Uint8Array(512);(()=>{let s=1234567;const p=[...Array(256).keys()];for(let i=255;i>0;i--){s=(s*16807)%2147483647;const j=s%(i+1);[p[i],p[j]]=[p[j],p[i]]}for(let i=0;i<512;i++)perm[i]=p[i&255]})();
-const vn=(x,y)=>{const X=Math.floor(x),Y=Math.floor(y),xi=X&255,yi=Y&255,xf=x-X,yf=y-Y,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
-  const a=perm[perm[xi]+yi],b=perm[perm[xi+1]+yi],c=perm[perm[xi]+yi+1],d=perm[perm[xi+1]+yi+1];return (a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v)/255};
-const fbm=(x,y)=>vn(x,y)*.5+vn(x*2.03,y*2.03)*.25+vn(x*4.01,y*4.01)*.125+vn(x*8.1,y*8.1)*.0625;
+/* ---------- модель спила (та же, что в генераторе картинки) ---------- */
+const M={C:[700,700],P:[686,718],RW:610,RB:652,H:[[2,.016,1.1],[3,.011,2.4],[5,.005,.3]],Y0:1946,
+F:[0,0.01858,0.0333,0.04783,0.0638,0.07875,0.09475,0.11343,0.13346,0.15018,0.16387,0.18121,0.19408,0.21325,0.22815,0.24714,0.26609,0.28107,0.29524,0.31176,0.32385,0.34111,0.35834,0.37064,0.38292,0.3961,0.41166,0.41598,0.42812,0.44438,0.45882,0.47234,0.48544,0.49951,0.51196,0.52333,0.53908,0.55343,0.56911,0.58062,0.59228,0.60769,0.6201,0.62994,0.64309,0.65761,0.66758,0.67745,0.6886,0.70156,0.71266,0.72188,0.73165,0.74515,0.75673,0.76745,0.77613,0.78915,0.80188,0.81062,0.81915,0.82948,0.84132,0.85293,0.8618,0.86519,0.87575,0.88584,0.89757,0.9069,0.91557,0.92519,0.93456,0.94297,0.95058,0.95883,0.96569,0.97464,0.98323,0.99014,1]};
+const edgeR=th=>{let r=M.RW;for(const[k,a,p]of M.H)r*=1+a*Math.sin(k*th+p);return r};
+function E(th){const dx=Math.cos(th),dy=Math.sin(th),px=M.P[0]-M.C[0],py=M.P[1]-M.C[1];let t=M.RW;
+  for(let i=0;i<4;i++){const qx=px+t*dx,qy=py+t*dy,R=edgeR(Math.atan2(qy,qx)),b=px*dx+py*dy,c=px*px+py*py-R*R;t=-b+Math.sqrt(b*b-c);}return t}
+const wob=(th,f)=>(4.2*Math.sin(5*th+f*13)+2.6*Math.sin(9*th+f*21)+1.6*Math.sin(14*th+3+f*33)+1.0*Math.sin(23*th+1+f*9))*f;
+const NA=240,ET=[];for(let i=0;i<=NA;i++){const th=-Math.PI+i/NA*2*Math.PI;ET.push([th,E(th)]);}
+const RC=new Map();
+/* граница кольца: f — доля радиуса (0 — сердцевина, 1 — край древесины). Путь идёт по часовой от θ=−π */
+function ring(f){
+  if(RC.has(f))return RC.get(f);
+  let d='';ET.forEach(([th,e],i)=>{const r=f*e+wob(th,f);d+=(i?'L':'M')+(M.P[0]+r*Math.cos(th)).toFixed(1)+' '+(M.P[1]+r*Math.sin(th)).toFixed(1);});
+  d+='Z';RC.set(f,d);return d;
+}
+const yearF=y=>M.F[clamp(y-M.Y0+1,0,80)];
+const circ=R=>`M${M.C[0]-R} ${M.C[1]}A${R} ${R} 0 1 1 ${M.C[0]+R} ${M.C[1]}A${R} ${R} 0 1 1 ${M.C[0]-R} ${M.C[1]}`;
+const off=th=>((th+Math.PI)/(2*Math.PI)*100).toFixed(2)+'%';
+const futR=y=>M.RB+(y-2026)*4.3;
+
+/* картинка спила: на телефоне — лёгкая версия */
+$$('.sl-img').forEach(i=>i.setAttribute('href',MOB()?'img/oak-slice-s.webp':'img/oak-slice.webp'));
+
+/* ---------- первый экран: разметка мелом ---------- */
+(()=>{
+  const g=$('#heroM'),f98=yearF(1998);
+  /* [элемент, задержка появления, с]: кольца прорисовываются линией, подписи проявляются */
+  g.innerHTML=`<defs><filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs>
+  <text class="spray" x="760" y="1080" transform="rotate(-7 760 1080)">№ 417</text>
+  <g filter="url(#chalk)">
+  <circle class="mk-dot fd" data-d=".1" cx="${M.P[0]}" cy="${M.P[1]}" r="10"/>
+  <text class="mk-t fd" data-d=".25" x="${M.P[0]+22}" y="${M.P[1]+40}">1946</text>
+  <path id="hr98" class="mk dr" data-d=".4" pathLength="1" d="${ring(f98)}"/>
+  <text class="mk-t fd" data-d="1.3" dy="-14"><textPath href="#hr98" startOffset="${off(-2.05)}">1998 — открыли мастерскую</textPath></text>
+  <path id="hr26" class="mk dr" data-d="1.2" pathLength="1" d="${ring(1)}"/>
+  <text class="mk-t fd" data-d="2.1" dy="-16"><textPath href="#hr26" startOffset="${off(-2.0)}">2026 — ваш стол</textPath></text>
+  <path id="hrF" class="mk mk-d fd" data-d="2.3" d="${circ(812)}"/>
+  <text class="mk-t fd" data-d="2.6" dy="-14"><textPath href="#hrF" startOffset="${off(-1.62)}">2126 — за ним обедают внуки</textPath></text>
+  </g>`;
+  if(RM)return;
+  const dr=$$('.dr',g),fd=$$('.fd',g);
+  dr.forEach(p=>{p.style.strokeDasharray='1';p.style.strokeDashoffset='1';});
+  fd.forEach(el=>{el.style.opacity='0';});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    dr.forEach(p=>{p.style.transition=`stroke-dashoffset 1.1s cubic-bezier(.6,.1,.3,1) ${p.dataset.d}s`;p.style.strokeDashoffset='0';});
+    fd.forEach(el=>{el.style.transition=`opacity .6s ease ${el.dataset.d}s`;el.style.opacity='1';});
+  }));
+})();
+
+/* ---------- сцена: от жёлудя до внуков ---------- */
+const MSX=[
+  {y:1946,t:'Жёлудь',p:'Весной в лесу под Костромой проклюнулся дубок. Первое кольцо — в самом центре, тоньше спички.'},
+  {y:1972,t:'Засуха',p:'Сухое жаркое лето. Кольцо узкое, его еле видно: дубу было не до роста.'},
+  {y:1998,t:'Мастерская',p:'Под Костромой открылась «Дубрава». Дубу 52 года, и он пока ничего о нас не знает.'},
+  {y:2010,t:'Жара',p:'Ещё одно узкое кольцо. Дуб пережил и это лето.'},
+  {y:2025,t:'Последнее кольцо',p:'Зимой дуб спилили: в мороз в древесине меньше сока, и она меньше трескается. Кора — граница, дальше дерево не растёт.'},
+  {y:2026,t:'Ваш стол',p:'Полгода доски сохли под навесом, две недели — в камере, до 8 % влажности. Столешницу собираем из одного ствола, чтобы рисунок совпал. Четыре недели — и стол у вас.'},
+  {y:2036,t:'Первое масло',p:'Через десять лет обновите масло. Царапины уйдут, рисунок станет глубже.'},
+  {y:2056,t:'Уроки',p:'За ним делают уроки ваши дети. Кто-то вырежет на торце своё имя. Мы не против.'},
+  {y:2126,t:'Внуки',p:'Внуки спорят, кому он достанется. Дубу было бы 180 лет.'}
+];
+const rg=$('#koltsa'),rgM=$('#rgM'),rgZ=$('#rgZ'),rgY=$('#rgY'),rgA=$('#rgA'),rgCur=$('#rgCur'),rgR=$('#rgR');
+$('#rgList').innerHTML=MSX.map(m=>`<li>${m.y}. ${m.t}. ${m.p}</li>`).join('');
+const TREE=[1972,1998,2010,2025],LBL={1972:-2.35,1998:-2.0,2010:-1.6,2025:-1.25},FUT=[2036,2056,2126];
+rgM.innerHTML=`<circle class="mk-dot" cx="${M.P[0]}" cy="${M.P[1]}" r="10"/><text class="mk-t lb" x="${M.P[0]+22}" y="${M.P[1]+40}">1946</text>`+
+  TREE.map(y=>`<g class="ms" data-y="${y}"><path id="rgp${y}" class="mk" style="stroke-width:3.4;opacity:.75" d="${ring(yearF(y))}"/><text class="mk-t lb" dy="-12"><textPath href="#rgp${y}" startOffset="${off(LBL[y])}">${y}</textPath></text></g>`).join('')+
+  FUT.map((y,i)=>`<g class="ms" data-y="${y}"><path id="rgf${y}" class="mk mk-d" d="${circ(futR(y))}"/><text class="mk-t lb" dy="-12"><textPath href="#rgf${y}" startOffset="${off(-1.9+i*.18)}">${y}</textPath></text></g>`).join('')+
+  `<path id="rgMark" class="mk" style="stroke-width:7" d=""/>`;
+const rgMark=$('#rgMark'),MSG=$$('.ms',rgM);
+MSG.forEach(g=>{g.style.transition='opacity .4s';g.style.opacity='0';});
+let rgYear=-1,rgIdx=-1;
+function rgUpdate(){
+  const r=rg.getBoundingClientRect(),tot=rg.offsetHeight-innerHeight;
+  /* 0…A — 80 лет дерева, A…B — пауза на 2026 (ваш стол), B…1 — сто лет стола */
+  const p=clamp(-r.top/tot,0,1),A=.56,B=.68;
+  const y=p<A?Math.min(2025,1946+Math.floor(p/A*80)):p<=B?2026:Math.min(2126,2027+Math.floor((p-B)/(1-B)*100));
+  const z=p<=B?1:1-.46*Math.min(1,(p-B)/(1-B)*1.7);
+  rgZ.setAttribute('transform',`translate(700 700) scale(${z.toFixed(4)}) translate(-700 -700)`);
+  if(y===rgYear)return;
+  rgYear=y;
+  rgY.textContent=y;
+  rgA.textContent=y<=2025?(y===1946?'дубу меньше года':`дубу ${y-1946} ${plur(y-1946,YRS)}`):(y===2026?'дуб стал столом':`столу ${y-2026} ${plur(y-2026,YRS)}`);
+  rgMark.setAttribute('d',y<=2025?ring(yearF(y)):circ(futR(y)));
+  rgMark.style.strokeWidth=y<=2025?'7':String(7/z);
+  rgR.parentElement.style.setProperty('--p',((y-1946)/180*100).toFixed(2)+'%');
+  rgR.style.left=((y-1946)/180*100).toFixed(2)+'%';
+  MSG.forEach(g=>{g.style.opacity=y>=+g.dataset.y?'1':'0';});
+  let i=0;MSX.forEach((m,k)=>{if(y>=m.y)i=k;});
+  if(i!==rgIdx){rgIdx=i;const m=MSX[i];$('h3',rgCur).textContent=`${m.y}. ${m.t}`;$('p',rgCur).textContent=m.p;rgCur.classList.remove('sw');void rgCur.offsetWidth;rgCur.classList.add('sw');}
+}
+
+/* ---------- породы и каталог ---------- */
 const WD={
- 'Дуб натуральный':{k:'oak',l:[218,182,134],d:[166,120,74],p:[128,88,52],s:'Тёплый, медовый. Самый популярный.'},
- 'Дуб копчёный':{k:'smk',l:[146,106,72],d:[94,64,42],p:[64,44,29],s:'Глубокий шоколад — дуб темнеет в парах аммиака.'},
- 'Ясень белёный':{k:'ash',l:[238,229,211],d:[211,194,165],p:[178,158,124],s:'Светлый, почти скандинавский.'},
- 'Орех':{k:'wal',l:[138,98,74],d:[88,58,44],p:[56,37,30],s:'Тёмный, с лиловым отливом.'}};
-const WN=Object.keys(WD),css=c=>`rgb(${c.join(',')})`;
-WN.forEach(n=>{WD[n].url=`img/wood/${WD[n].k}-s.jpg`});
-document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${WN.map(n=>{const w=WD[n];return `<pattern id="g-${w.k}" patternUnits="userSpaceOnUse" width="360" height="220"><image href="${w.url}" width="360" height="220" preserveAspectRatio="none"/></pattern>`}).join('')}</defs></svg>`);
+  'Дуб натуральный':{k:'oak',s:'Тёплый, медовый. Самый популярный.'},
+  'Дуб копчёный':{k:'smk',s:'Глубокий шоколад: дуб темнеет в парах аммиака, краски нет.'},
+  'Ясень белёный':{k:'ash',s:'Светлый, почти скандинавский. Твёрже дуба.'},
+  'Орех':{k:'wal',s:'Тёмный, с лиловым отливом. Самый дорогой.'}
+};
+const WN=Object.keys(WD),sw=n=>`img/wood/${WD[n].k}-s.jpg`;
+const D=[['Обеденный стол «Нева»','Столы',145000,'Дуб натуральный',95,0,'dining'],['Стол «Волга» раздвижной','Столы',189000,'Орех',80,1,'ext'],['Журнальный стол «Камень»','Столы',52000,'Дуб натуральный',70,0,'coffee'],['Письменный стол «Тиса»','Столы',78000,'Ясень белёный',74,1,'desk'],
+ ['Стул «Кама»','Стулья',24000,'Дуб натуральный',99,0,'chair'],['Стул «Ока» с мягким сиденьем','Стулья',29000,'Дуб натуральный',72,0,'chairS'],['Барный стул «Тимок»','Стулья',26000,'Дуб копчёный',60,1,'bar'],
+ ['Комод «Ловать»','Хранение',112000,'Орех',88,0,'chest'],['Шкаф «Эльбрус»','Хранение',235000,'Дуб натуральный',76,0,'ward'],['Тумба ТВ «Валдай»','Хранение',89000,'Орех',84,1,'tv'],['Буфет «Селигер»','Хранение',168000,'Ясень белёный',66,0,'buffet'],
+ ['Кровать «Алтай» 160×200','Кровати',198000,'Дуб натуральный',92,0,'bed'],['Кровать «Байкал» с изголовьем','Кровати',264000,'Орех',70,1,'bedH'],['Прикроватная тумба «Шар»','Кровати',36000,'Дуб натуральный',81,0,'night'],
+ ['Стеллаж «Ступени»','Полки',94000,'Дуб натуральный',77,0,'rack'],['Полка настенная «Мост»','Полки',21000,'Дуб копчёный',64,0,'shelf']]
+ .map((r,i)=>({i,n:r[0],c:r[1],p:r[2],w:r[3],pop:r[4],nw:!!r[5],a:r[6]}));
 
-/* ── кольца ── */
-function rings(n,R){let r=R*.012;const rs=[];for(let i=0;i<n;i++){r+=(1.7-1.25*i/n)*(.75+.5*vn(i*.37,7.1));rs.push(r)}
-  const k=R*.985/r,pts=80;let out='';
-  rs.forEach((r0,i)=>{const rr=r0*k;let d='';
-    for(let j=0;j<=pts;j++){const a=j/pts*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),q=rr*(1+(fbm(ca*1.1+4,sa*1.1+4)-.47)*.17*Math.min(1,rr/R*3)+(vn(ca*3+i*.05,sa*3)-.5)*.014);
-      d+=(j?'L':'M')+(ca*q).toFixed(1)+' '+(sa*q).toFixed(1)}
-    out+=`<path d="${d}Z" stroke-width="${((.45+vn(i*.9,2.3)*1.5)*R/300).toFixed(2)}" pathLength="1"/>`});
-  return {svg:out,rs:rs.map(x=>x*k)}}
-
-/* ── каталог ── */
-const D=[['Обеденный стол «Нева»','Столы',1450,'Дуб натуральный',95,0,'dining'],['Стол «Волга» раздвижной','Столы',1890,'Орех',80,1,'ext'],['Журнальный стол «Камень»','Столы',520,'Дуб натуральный',70,0,'coffee'],['Письменный стол «Тиса»','Столы',780,'Ясень белёный',74,1,'desk'],
- ['Стул «Кама»','Стулья',240,'Дуб натуральный',99,0,'chair'],['Стул «Ока» с мягким сиденьем','Стулья',290,'Дуб натуральный',72,0,'chairS'],['Барный стул «Тимок»','Стулья',260,'Дуб копчёный',60,1,'bar'],
- ['Комод «Ловчен»','Хранение',1120,'Орех',88,0,'chest'],['Шкаф «Эльбрус»','Хранение',2350,'Дуб натуральный',76,0,'ward'],['Тумба ТВ «Валдай»','Хранение',890,'Орех',84,1,'tv'],['Буфет «Селигер»','Хранение',1680,'Ясень белёный',66,0,'buffet'],
- ['Кровать «Алтай» 160×200','Кровати',1980,'Дуб натуральный',92,0,'bed'],['Кровать «Байкал» с изголовьем','Кровати',2640,'Орех',70,1,'bedH'],['Прикроватная тумба «Шар»','Кровати',360,'Дуб натуральный',81,0,'night'],
- ['Стеллаж «Ступени»','Полки',940,'Дуб натуральный',77,0,'rack'],['Полка настенная «Мост»','Полки',210,'Дуб копчёный',64,0,'shelf']].map((r,i)=>({i,n:r[0],c:r[1],p:r[2],w:r[3],pop:r[4],nw:!!r[5],a:r[6]}));
-const art=(a,wn,alt='')=>`<img src="img/cat/${a}.webp" alt="${alt}" loading="lazy" decoding="async" draggable="false">`;
-
-/* ── запрос КП ── */
-const Q=new Map(),qb=$('#qb'),qn=$('#qn');
-function addQ(key,item,src){if(Q.has(key)){Q.get(key).q++}else Q.set(key,{...item,q:1});renderQ();fly(src);syncAdd()}
-function syncAdd(){$$('[data-a]').forEach(b=>{const on=Q.has('p'+b.dataset.a);b.classList.toggle('on',on);b.textContent=on?'✓':'+';b.setAttribute('aria-label',on?'Уже в запросе':'Добавить в запрос КП')})}
-function renderQ(){const L=[...Q.entries()],n=L.reduce((s,[,v])=>s+v.q,0);qn.textContent=n;
+/* ---------- запрос КП ---------- */
+const Q=new Map(),qb=$('#qb'),qn=$('#qn'),kp=$('#kp'),ov=$('#ov'),kpl=$('#kpl'),kpf=$('#kpf'),kpok=$('#kpok');
+function addQ(key,item){
+  if(Q.has(key))Q.get(key).q++;else Q.set(key,{...item,q:1});
+  renderQ();syncAdd();
   qb.classList.remove('bump');void qb.offsetWidth;qb.classList.add('bump');
-  $('#kpl').innerHTML=L.length?L.map(([k,v])=>`<div class="kp-i"><div class="th">${v.art}</div><div><b>${v.n}</b><span>${v.w}</span><div class="kp-q"><button type="button" data-q="${k}" data-d="-1" aria-label="Меньше">−</button><em>${v.q}</em><button type="button" data-q="${k}" data-d="1" aria-label="Больше">+</button></div></div><div><div class="pr2">${fmt(v.p*v.q)}</div><button type="button" class="rm" data-r="${k}">Убрать</button></div></div>`).join('')
-   :`<div class="kp-e"><svg viewBox="-50 -50 100 100">${rings(14,46).svg.replace(/<path/g,'<path fill="none" stroke="#B8834F"')}</svg>Пока пусто. Добавьте модели из каталога<br>или соберите стол под свой размер.</div>`;
-  $('#kpt').textContent=fmt(L.reduce((s,[,v])=>s+v.p*v.q,0));$('#kpf').style.display=L.length?'':'none'}
-$('#kpl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.r){Q.delete(b.dataset.r)}else if(b.dataset.q){const it=Q.get(b.dataset.q);it.q+=+b.dataset.d;if(it.q<1)Q.delete(b.dataset.q)}renderQ();syncAdd()});
-function fly(src){if(!src||reduce)return;const r=src.getBoundingClientRect(),t=qb.getBoundingClientRect(),f=document.createElement('div');f.className='fly';
-  f.innerHTML=src.innerHTML;Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(f);
-  gsap.timeline({onComplete:()=>f.remove()}).to(f,{left:t.left+t.width-34,width:30,height:30,borderRadius:'50%',duration:.85,ease:'power3.inOut'},0)
-   .to(f,{top:t.top+8,duration:.85,ease:'back.in(1.4)'},0).to(f,{opacity:0,duration:.2},.7)}
-let kpOpen=false;const H=document.documentElement;
-function kp(o){kpOpen=o;H.classList.toggle('kp-on',o);o?Kit.stop():Kit.start();if(o)setTimeout(()=>$('.kp-x').focus(),400)}
-qb.onclick=()=>kp(true);$('.kp-x').onclick=()=>kp(false);$('.ov').onclick=()=>kp(false);
-addEventListener('keydown',e=>{if(e.key==='Escape'){kp(false);menu(false)}});
-$('#kpf').addEventListener('submit',e=>{e.preventDefault();const f=e.target;let ok=true;['n','c'].forEach(k=>{const el=f.elements[k],bad=!el.value.trim();el.classList.toggle('err',bad);if(bad)ok=false});
-  if(!ok)return;$('#kpn').textContent=f.elements.n.value.trim().split(' ')[0];$('.kp').classList.add('sent');
-  if(!reduce)gsap.from('.kp-ok>*',{y:24,opacity:0,stagger:.08,duration:.8,ease:'expo.out'})});
-$('#kpa').onclick=()=>{$('.kp').classList.remove('sent');Q.clear();renderQ();syncAdd();kp(false)};
-renderQ();qb.classList.remove('bump');
-
-/* ── шапка и меню ── */
-const hd=$('#hd'),mn=$('#mn');let mOpen=false;
-function menu(o){if(o===mOpen)return;mOpen=o;H.classList.toggle('mo',o);$('#bg').setAttribute('aria-expanded',o);
-  if(reduce){mn.style.visibility=o?'visible':'hidden';mn.style.clipPath='none';return}
-  if(o){Kit.stop();gsap.set(mn,{visibility:'visible'});gsap.to(mn,{clipPath:'circle(150% at 100% 0%)',duration:.9,ease:'expo.inOut'});gsap.fromTo('.mn nav a',{y:40,opacity:0},{y:0,opacity:1,stagger:.06,duration:.8,ease:'expo.out',delay:.3})}
-  else{Kit.start();gsap.to(mn,{clipPath:'circle(0% at 100% 0%)',duration:.6,ease:'expo.inOut',onComplete:()=>gsap.set(mn,{visibility:'hidden'})})}}
-$('#bg').onclick=()=>menu(!mOpen);$$('.mn a').forEach(a=>a.addEventListener('click',()=>menu(false)));
-let ly=0;addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('sc',y>20);hd.classList.toggle('hid',y>ly&&y>500&&!mOpen);ly=y},{passive:true});
-
-/* ── герой ── */
-const HR=rings(46,300);
-$('.h-rings').innerHTML=`<svg viewBox="-310 -310 620 620"><g fill="none" stroke="#B8834F" stroke-opacity=".5">${HR.svg}</g></svg>`;
-$('.hot .add').onclick=e=>addQ('p4',{n:D[4].n,w:D[4].w,p:D[4].p,art:art(D[4].a,D[4].w)},$('.h-fr'));
-$('.hot .add').dataset.a=4;
-
-/* ── сигнатура: кольца ── */
-const RR=rings(80,300),RS=RR.rs;
-$('#rgs').innerHTML=`<svg viewBox="-330 -330 660 660" aria-hidden="true"><defs>
- <radialGradient id="hw"><stop offset="0" stop-color="#9E6A3C"/><stop offset=".5" stop-color="#AE7A48"/><stop offset=".6" stop-color="#C39460"/><stop offset=".66" stop-color="#DDBE8F"/><stop offset="1" stop-color="#E6CB9E"/></radialGradient>
- <clipPath id="agc"><circle id="agec" r="4"/></clipPath>
- <clipPath id="tH"><rect x="-400" y="-400" width="800" height="400"/></clipPath><clipPath id="bH"><rect x="-400" y="0" width="800" height="400"/></clipPath>
- <g id="trunk"><g clip-path="url(#agc)"><image href="img/rings.webp" x="-314" y="-314" width="628" height="628" preserveAspectRatio="xMidYMid slice"/></g>
-  <circle id="bark" r="6" fill="none" stroke="#3A291C" stroke-width="6"/></g></defs>
- <use href="#trunk" id="uT" clip-path="url(#tH)"/><use href="#trunk" id="uB" clip-path="url(#bH)"/></svg><i class="saw"></i>`;
-const MS=[[0,'1946','Жёлудь падает в лесу под Костромой. Через год из него поднимется росток.'],[12,'1958','Первые годы дуб растёт быстро — кольца широкие и светлые.'],[34,'1980','С возрастом кольца сжимаются: древесина становится плотнее и твёрже.'],[56,'2002','Сердцевина темнеет. Это ядро — самая прочная часть ствола.'],[78,'2026','Восемьдесят лет. Только теперь из этого дуба можно делать мебель.']];
-const cap=$('.rg-cap'),ageB=$('#age'),agec=$('#agec'),bark=$('#bark'),rbar=$('.rg-bar i');let ms=-1;
-$('.rg-bar').insertAdjacentHTML('beforeend',[1946,1966,1986,2006,2026].map((y,i)=>`<span style="left:${i*25}%">${y}</span>`).join(''));
-const rst={a:0};
-function ra(){const a=Math.max(0,Math.min(80,rst.a)),i=Math.floor(a),f=a-i,r0=i?RS[i-1]:4,r1=RS[Math.min(i,79)],r=i>=80?RS[79]:r0+(r1-r0)*f;
-  agec.setAttribute('r',(r*1.03+2).toFixed(1));bark.style.opacity=Math.max(0,Math.min(1,(78-a)/6));bark.setAttribute('r',(r*1.03+2+Math.max(2,r*.018)).toFixed(1));bark.setAttribute('stroke-width',Math.max(2.5,r*.036).toFixed(1));
-  ageB.textContent=Math.round(a);rbar.style.transform=`scaleX(${a/80})`;
-  let m=0;MS.forEach((x,j)=>{if(a>=x[0])m=j});
-  if(m!==ms){const first=ms<0;ms=m;const swap=()=>{cap.innerHTML=`<div class="yr">${MS[m][1]}</div><p>${MS[m][2]}</p>`};
-    if(first||reduce)swap();else gsap.timeline().to(cap,{opacity:0,y:-14,duration:.2,overwrite:true}).add(swap).fromTo(cap,{y:14},{opacity:1,y:0,duration:.45,ease:'expo.out'})}}
-ra();
-
-/* ── рубанок ── */
-const bd=$('#bd'),cS=$('#cS'),cR=$('#cR'),pctEl=$('#pct'),okEl=$('.bd-ok'),hint=$('.bd-hint');
-let wood=WN[0],bw=0,bh=0,bctx,done=false,last=null,dist=0,act=0,painted=false;
-$('.sp').innerHTML=WN.map((n,i)=>`<button type="button" data-w="${n}"${i?'':' class="on"'}><i style="background-image:url(${WD[n].url})"></i><span><b>${n}</b><span>${WD[n].s}</span></span><em>→</em></button>`).join('');
-const BI={};function bimg(k,t){const u=`img/wood/board-${k}-${t}.webp`;if(!BI[u]){BI[u]=new Promise(r=>{const i=new Image();i.decoding='async';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u})}return BI[u]}
-let pid=0;
-function paint(){const r=bd.getBoundingClientRect();if(!r.width)return;const k=Math.min(devicePixelRatio||1,1.5),wk=WD[wood].k,id=++pid;
-  painted=false;
-  Promise.all([bimg(wk,'fin'),bimg(wk,'raw')]).then(([fi,ri])=>{if(id!==pid)return;
-    bw=Math.round(r.width*k);bh=Math.round(r.height*k);[cS,cR].forEach(c=>{c.width=bw;c.height=bh});
-    const cover=(c,i)=>{if(!i)return;const s=Math.max(bw/i.width,bh/i.height),w=i.width*s,h=i.height*s;c.drawImage(i,(bw-w)/2,(bh-h)/2,w,h)};
-    cover(cS.getContext('2d'),fi);
-    bctx=cR.getContext('2d');bctx.globalCompositeOperation='source-over';cover(bctx,ri);
-    bctx.globalCompositeOperation='destination-out';bctx.lineCap='round';bctx.lineJoin='round';bctx.lineWidth=bh*.15;bctx.fillStyle='#000';
-    cR.style.opacity=1;done=false;okEl.classList.remove('on');pctEl.textContent='0';hint.style.opacity=1;painted=true;
-    WN.forEach(n=>{bimg(WD[n].k,'fin');bimg(WD[n].k,'raw')})})}
-const mc=document.createElement('canvas');mc.width=64;mc.height=40;const mctx=mc.getContext('2d',{willReadFrequently:true});
-function measure(){mctx.clearRect(0,0,64,40);mctx.drawImage(cR,0,0,64,40);const d=mctx.getImageData(0,0,64,40).data;let c=0;for(let i=3;i<d.length;i+=4)if(d[i]<40)c++;
-  const p=c/(64*40);pctEl.textContent=Math.round(p*100);
-  if(p>.68&&!done){done=true;okEl.classList.add('on');pctEl.textContent='100';reduce?cR.style.opacity=0:gsap.to(cR,{opacity:0,duration:1.2,ease:'power2.inOut'})}}
-const SHC=()=>css(WD[wood].l.map(v=>Math.min(255,v+18)));
-function shaving(px,py,dx){if(reduce||$$('.shv').length>34)return;const el=document.createElement('div');el.className='shv';
-  el.innerHTML=`<svg viewBox="0 0 34 34"><path d="M17 17m-2 0a2 2 0 1 0 4 0a5 5 0 1 0-10 0a8 8 0 1 0 16 0a11 11 0 1 0-22 0" fill="none" stroke="${SHC()}" stroke-width="2.6" stroke-linecap="round"/></svg>`;
-  document.body.append(el);const rx=gsap.utils.random(-60,60),s=gsap.utils.random(.6,1.25);
-  gsap.timeline({onComplete:()=>el.remove()}).set(el,{x:px,y:py,scale:.2,rotate:gsap.utils.random(0,360)})
-   .to(el,{x:px-dx*.4+rx*.4,y:py-gsap.utils.random(20,50),scale:s,duration:.35,ease:'power2.out'})
-   .to(el,{x:px-dx*.6+rx,y:py+gsap.utils.random(140,240),rotate:'+='+gsap.utils.random(180,520),duration:1.2,ease:'power1.in'})
-   .to(el,{opacity:0,duration:.3},'-=.3')}
-function plane(e){if(!painted||done)return;const r=bd.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*bw,y=(e.clientY-r.top)/r.height*bh;
-  if(last){bctx.beginPath();bctx.moveTo(last.x,last.y);bctx.lineTo(x,y);bctx.stroke();dist+=Math.hypot(x-last.x,y-last.y);if(dist>bw*.03){dist=0;shaving(e.clientX,e.clientY,(x-last.x)/k1())}}
-  else{bctx.beginPath();bctx.arc(x,y,bctx.lineWidth/2,0,7);bctx.fill()}
-  last={x,y};hint.style.opacity=0;if(++act%10===0)measure()}
-const k1=()=>bw/bd.getBoundingClientRect().width;
-let tdown=false;
-bd.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||tdown)plane(e)});
-bd.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){tdown=true;last=null;plane(e)}});
-['pointerup','pointercancel'].forEach(t=>bd.addEventListener(t,()=>{tdown=false;last=null;measure()}));
-bd.addEventListener('pointerleave',()=>{last=null;measure()});
-$('.sp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.w===wood)return;$$('.sp button').forEach(x=>x.classList.toggle('on',x===b));wood=b.dataset.w;
-  paint();if(!reduce)gsap.fromTo(bd,{opacity:.35,scale:.985},{opacity:1,scale:1,duration:.7,ease:'expo.out'})});
-new IntersectionObserver((en,ob)=>{if(en[0].isIntersecting){paint();ob.disconnect()}},{rootMargin:'700px'}).observe(bd);
-let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(painted&&Math.abs(bd.getBoundingClientRect().width*k1()-bw)>4)paint()},300)});
-/* курсор-рубанок */
-if(fine&&!reduce){const pl=$('.plane'),qx=gsap.quickTo(pl,'x',{duration:.08,ease:'power2'}),qy=gsap.quickTo(pl,'y',{duration:.08,ease:'power2'});
-  bd.addEventListener('pointerenter',()=>{pl.classList.add('on');H.classList.add('pl-on')});bd.addEventListener('pointerleave',()=>{pl.classList.remove('on');H.classList.remove('pl-on')});
-  addEventListener('mousemove',e=>{qx(e.clientX);qy(e.clientY)},{passive:true})}
-
-/* ── конструктор стола ── */
-const cfg={L:200,W:90,w:WN[0],lg:'Прямые'};
-const RATE={'Дуб натуральный':620,'Дуб копчёный':680,'Ясень белёный':560,'Орех':820},LEG={'Прямые':180,'Трапеция':260,'Опоры':320};
-const price=()=>Math.round((cfg.L*cfg.W/1e4*RATE[cfg.w]+LEG[cfg.lg])/10)*10;
-const seats=()=>Math.max(2,Math.floor(cfg.L/60)*2);
-$('#cw').innerHTML=WN.map((n,i)=>`<label title="${n}"><input type="radio" name="cw" value="${n}"${i?'':' checked'}><span style="background-image:url(${WD[n].url})"></span></label>`).join('');
-function tableSVG(gid='gt'){const {L,W,w,lg}=cfg,wd=WD[w],s=1.42,C=[405,372],P=(x,y,z)=>[C[0]+(x-y)*.866*s,C[1]+(x+y)*.5*s-z*s];
-  const st='stroke="#24201B" stroke-width=".9" stroke-linejoin="round"';
-  const poly=(pts,f)=>`<path d="M${pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}Z" fill="${f}" ${st}/>`;
-  const box=(x0,x1,y0,y1,z0,z1,t,fx,fy)=>poly([P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)],t)+poly([P(x1,y0,z1),P(x1,y1,z1),P(x1,y1,z0),P(x1,y0,z0)],fx)+poly([P(x0,y1,z1),P(x1,y1,z1),P(x1,y1,z0),P(x0,y1,z0)],fy);
-  const dk=css(wd.d),md=css(wd.d.map((v,i)=>Math.round(v*.82+wd.l[i]*.18))),lt=css(wd.l),x2=L/2,y2=W/2;
-  let legs='';
-  if(lg==='Прямые')[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{const x=a*(x2-10),y=b*(y2-8);legs+=box(x-3,x+3,y-3,y+3,0,71,lt,dk,md)});
-  else if(lg==='Трапеция')[-1,1].forEach(a=>{const x=a*(x2-16),p=[P(x,-y2+4,0),P(x,-y2+16,71),P(x,y2-16,71),P(x,y2-4,0)];legs+=`<path d="M${p.map(q=>q.join(' ')).join('L')}" fill="none" stroke="#24201B" stroke-width="5" stroke-linejoin="round"/>`});
-  else [-1,1].forEach(a=>{const x=a*(x2-16);legs+=box(x-2.5,x+2.5,-y2+7,y2-7,0,71,`url(#${gid})`,dk,md)});
-  const sh=[P(-x2-4,-y2-4,0),P(x2+4,-y2-4,0),P(x2+4,y2+4,0),P(-x2-4,y2+4,0)];
-  const a=P(-x2,y2+24,0),b=P(x2,y2+24,0),c=P(x2+24,-y2,0),d=P(x2+24,y2,0),m1=[(a[0]+b[0])/2,(a[1]+b[1])/2],m2=[(c[0]+d[0])/2,(c[1]+d[1])/2];
-  const hz0=P(-x2,y2,0),hz1=P(-x2,y2,75);
-  const tick=(p,ang)=>`<line x1="${p[0]-5*Math.cos(ang)}" y1="${p[1]-5*Math.sin(ang)}" x2="${p[0]+5*Math.cos(ang)}" y2="${p[1]+5*Math.sin(ang)}"/>`;
-  return `<defs><pattern id="${gid}" patternUnits="userSpaceOnUse" width="360" height="220" x="-180" y="-110" patternTransform="matrix(${.866*s} ${.5*s} ${-.866*s} ${.5*s} ${C[0]} ${C[1]-75*s})"><image href="${wd.url}" width="360" height="220" preserveAspectRatio="none"/></pattern>
-   <filter id="bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs>
-   <path d="M${sh.map(q=>q.join(' ')).join('L')}Z" fill="#24201B" opacity=".13" filter="url(#bl)"/>
-   ${legs}${box(-x2,x2,-y2,y2,71,75,`url(#${gid})`,dk,md)}
-   <g class="dim"><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>${tick(a,-1.05)}${tick(b,-1.05)}
-    <text x="${m1[0]}" y="${m1[1]}" transform="rotate(30 ${m1[0]} ${m1[1]})" dy="20" text-anchor="middle">${L} см</text>
-    <line x1="${c[0]}" y1="${c[1]}" x2="${d[0]}" y2="${d[1]}"/>${tick(c,1.05)}${tick(d,1.05)}
-    <text x="${m2[0]}" y="${m2[1]}" transform="rotate(-30 ${m2[0]} ${m2[1]})" dy="20" text-anchor="middle">${W} см</text>
-    <line x1="${hz0[0]-30}" y1="${hz0[1]}" x2="${hz1[0]-30}" y2="${hz1[1]}"/>${tick([hz0[0]-30,hz0[1]],0)}${tick([hz1[0]-30,hz1[1]],0)}
-    <text x="${hz0[0]-40}" y="${(hz0[1]+hz1[1])/2}" transform="rotate(-90 ${hz0[0]-40} ${(hz0[1]+hz1[1])/2})" text-anchor="middle">75 см</text></g>`}
-const cpo={v:price()};let gqn=0;
-function drawCfg(anim){$('#tv').innerHTML=tableSVG();window.DUBcfg={...cfg,k:WD[cfg.w].k};dispatchEvent(new CustomEvent('dub:cfg',{detail:window.DUBcfg}));$('#lv').textContent=cfg.L+' см';$('#wv').textContent=cfg.W+' см';$('#seats').textContent=seats()+' мест';$('#cwn').textContent=cfg.w;$('#ctg').textContent=cfg.w+' · '+cfg.lg;
-  ['#cl','#cwd'].forEach(id=>{const r=$(id);r.style.setProperty('--f',((r.value-r.min)/(r.max-r.min)*100)+'%')});
-  const to=price();if(reduce||!anim){cpo.v=to;$('#cp').textContent=fmt(to)}else gsap.to(cpo,{v:to,duration:.6,ease:'power3.out',overwrite:true,onUpdate:()=>$('#cp').textContent=fmt(Math.round(cpo.v/10)*10)})}
-$('#cl').oninput=e=>{cfg.L=+e.target.value;drawCfg(1)};$('#cwd').oninput=e=>{cfg.W=+e.target.value;drawCfg(1)};
-$('#cw').onchange=e=>{cfg.w=e.target.value;drawCfg(1)};$('#clg').onchange=e=>{cfg.lg=e.target.value;drawCfg(1)};
-drawCfg(0);
-$('#cadd').onclick=()=>{const k=`t${cfg.L}x${cfg.W}${cfg.w}${cfg.lg}`;addQ(k,{n:`Стол под размер ${cfg.L}×${cfg.W} см`,w:`${cfg.w} · ножки: ${cfg.lg.toLowerCase()}`,p:price(),art:$('.cf-v').classList.contains('on3')&&window.DUBsnap?`<img src="${window.DUBsnap()}" alt="" style="object-fit:cover">`:`<svg viewBox="0 0 800 560">${tableSVG('gq'+(++gqn))}</svg>`},$('.cf-v'))};
-
-/* ── каталог ── */
-const CAT=['Все','Столы','Стулья','Хранение','Кровати','Полки'];let fc='Все',so='pop';
-$('#chips').innerHTML=CAT.map((c,i)=>`<button type="button" data-c="${c}"${i?'':' class="on"'}>${c}<sup>${i?D.filter(d=>d.c===c).length:D.length}</sup></button>`).join('')+'<i class="pill"></i>';
-const pill=$('#chips .pill');
-const mp=(b,i)=>{const o=b.parentElement.getBoundingClientRect(),q=b.getBoundingClientRect();gsap.to(pill,{x:q.left-o.left,y:q.top-o.top,width:q.width,duration:i||reduce?0:.6,ease:'expo.out'})};
-function list(){let L=D.filter(d=>fc==='Все'||d.c===fc);L.sort((a,b)=>so==='lo'?a.p-b.p:so==='hi'?b.p-a.p:so==='new'?(b.nw-a.nw)||b.pop-a.pop:b.pop-a.pop);return L}
-function card(d){return `<article class="pr"><div class="im">${art(d.a,d.w,d.n)}${d.nw?'<span class="nw">Новинка</span>':''}</div><div class="bd2"><h3>${d.n}</h3><span class="m"><i style="background-image:url(${WD[d.w].url})"></i>${d.w}</span>
-  <div class="ft2"><span class="p">от ${fmt(d.p)}</span><button type="button" class="add" data-a="${d.i}" aria-label="Добавить в запрос КП">+</button></div></div></article>`}
-function draw(anim){const g=$('#grid'),go=()=>{g.innerHTML=list().map(card).join('');syncAdd();
-    if(anim&&!reduce)gsap.fromTo(g.children,{y:40,opacity:0},{y:0,opacity:1,duration:.8,stagger:.04,ease:'expo.out'});if(anim)ScrollTrigger.refresh()};
-  if(anim&&!reduce&&g.children.length)gsap.to(g.children,{y:-16,opacity:0,duration:.25,stagger:.015,ease:'power2.in',onComplete:go});else go()}
-draw(0);
-$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('on'))return;$$('#chips button').forEach(x=>x.classList.toggle('on',x===b));mp(b);fc=b.dataset.c;draw(1)};
-$('#so').onchange=e=>{so=e.target.value;draw(1)};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.closest('.hot'))return;const d=D[+b.dataset.a];
-  if(Q.has('p'+d.i)){kp(true);return}addQ('p'+d.i,{n:d.n,w:d.w,p:d.p,art:art(d.a,d.w)},b.closest('.pr')?.querySelector('.im')||b.closest('figure'))});
-$$('[data-cat]').forEach(a=>a.addEventListener('click',()=>{const b=$(`#chips [data-c="${a.dataset.cat}"]`);if(b&&!b.classList.contains('on'))b.click()}));
-
-/* ── интерьеры: перетаскивание ── */
-const lt=$('.lk-t');let dx=null,sl=0,moved=0;
-lt.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('button'))return;dx=e.clientX;sl=lt.scrollLeft;moved=0;lt.classList.add('drag')});
-addEventListener('pointermove',e=>{if(dx===null)return;moved=Math.abs(e.clientX-dx);lt.scrollLeft=sl-(e.clientX-dx)});
-addEventListener('pointerup',()=>{if(dx===null)return;dx=null;lt.classList.remove('drag')});
-$$('.lk-a button').forEach(b=>b.onclick=()=>lt.scrollBy({left:+b.dataset.d*lt.clientWidth*.6,behavior:reduce?'auto':'smooth'}));
-
-/* ── reduced motion ── */
-const pl=$('.pl');
-if(reduce){pl.classList.add('off');rst.a=80;ra();return}
-
-/* ── прелоадер ── */
-Kit.stop();
-const PR=rings(22,80);$('.pl svg').innerHTML=`<defs><clipPath id="plc"><circle id="plcc" r="0"/></clipPath></defs><g clip-path="url(#plc)"><circle r="80" fill="#D9B686" opacity=".12"/><g fill="none" stroke="#D9B686">${PR.svg}</g></g>`;
-const po={v:0},pn=$('.pl-n b');
-gsap.timeline().to(po,{v:1,duration:1.7,ease:'power2.inOut',onUpdate:()=>{$('#plcc').setAttribute('r',po.v*84);pn.textContent=Math.round(1998+po.v*28)}})
- .to('.pl-in',{scale:.9,opacity:0,duration:.5,ease:'power2.in'},'+=.1')
- .fromTo(pl,{clipPath:'inset(0% 0% 0% 0%)'},{clipPath:'inset(0% 0% 100% 0%)',duration:.9,ease:'expo.inOut'},'-=.15')
- .add(()=>{Kit.start();Kit.release();intro()},'-=.55').add(()=>pl.classList.add('off'));
-
-function intro(){
-  const s=new SplitText('.hero h1',{type:'lines,words',mask:'lines'});
-  gsap.timeline()
-   .from(s.words,{yPercent:115,duration:1.3,stagger:.06,ease:'expo.out'},0)
-   .from('.hero .ey,.hero p.ld,.h-b,.h-st',{y:30,opacity:0,duration:1.1,stagger:.08,ease:'expo.out'},.35)
-   .fromTo('.h-fr',{clipPath:'inset(100% 0% 0% 0% round 999px 999px 28px 28px)'},{clipPath:'inset(0% 0% 0% 0% round 999px 999px 28px 28px)',duration:1.6,ease:'expo.inOut'},.1)
-   .from('.h-fr img',{scale:1.35,duration:2.2,ease:'expo.out'},.4)
-   .fromTo('.h-rings path',{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:1.6,stagger:.018,ease:'power2.out'},.2)
-   .from('.hot',{scale:0,opacity:0,duration:.8,ease:'back.out(2)'},1.4)
-   .from('.h-seal',{scale:0,rotate:-90,duration:1,ease:'back.out(1.6)'},1.2)}
-
-/* ── прокрутка ── */
-Kit.ready(()=>{
-  gsap.to('.h-rings',{rotate:70,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-  gsap.to('.h-fr img',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-
-  /* кольца */
-  const saw=$('.saw'),sv=$('#rgs');
-  const placeSaw=()=>{const r=sv.getBoundingClientRect(),p=sv.parentElement.closest('.rg').getBoundingClientRect();
-    Object.assign(saw.style,{left:'0px',width:r.width+'px',top:r.height/2-1+'px'})};
-  placeSaw();
-  const tl=gsap.timeline({scrollTrigger:{trigger:'.rg',start:'top top',end:()=>'+='+innerHeight*3.4,pin:true,scrub:.6,onRefresh:placeSaw}});
-  tl.to(rst,{a:80,duration:7,ease:'none',onUpdate:ra},0)
-    .fromTo('#rgs svg',{rotate:-25,scale:.86},{rotate:0,scale:1,duration:7,ease:'none'},0)
-    .fromTo(saw,{clipPath:'inset(0 100% 0 0)',opacity:1},{clipPath:'inset(0 0% 0 0)',duration:.9,ease:'power2.inOut'},7.2)
-    .to(saw,{opacity:0,duration:.3},8.1)
-    .to('#uT',{y:()=>innerWidth<=980?-300:-150,duration:1.6,ease:'power3.inOut'},8.1).to('#uB',{y:()=>innerWidth<=980?300:150,duration:1.6,ease:'power3.inOut'},8.1)
-    .to('.rg-l,.rg-r,.rg-bar',{opacity:0,duration:.6},8.1)
-    .fromTo('.rg-end',{opacity:0,scale:.92},{opacity:1,scale:1,duration:1,ease:'power2.out'},8.7)
-    .to({},{duration:.6});
-
-  /* рубанок, конструктор, каталог */
-  gsap.from('.bd',{y:80,rotate:-2,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.bd',start:'top 88%'}});
-  gsap.from('.cf-v,.cf-c',{y:60,opacity:0,duration:1.2,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'.cf-g',start:'top 85%'}});
-  ScrollTrigger.batch('.pr',{start:'top 92%',once:true,onEnter:b=>gsap.from(b,{y:60,opacity:0,duration:1,stagger:.07,ease:'expo.out'})});
-  gsap.from('.lk-t figure',{x:160,opacity:0,duration:1.4,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:'.lk-t',start:'top 85%'}});
-  $$('.st4 article').forEach((a,i)=>gsap.from(a,{y:50,opacity:0,duration:1.1,delay:i*.08,ease:'expo.out',scrollTrigger:{trigger:'.st4',start:'top 85%'}}));
-  gsap.from('.ft-big span',{yPercent:100,duration:1.3,stagger:.05,ease:'expo.out',scrollTrigger:{trigger:'.ft-big',start:'top 98%'}});
-  mp($('#chips .on'),1);addEventListener('resize',()=>mp($('#chips .on'),1));
-  ScrollTrigger.sort();ScrollTrigger.refresh();
+}
+function renderQ(){
+  const L=[...Q.entries()],n=L.reduce((s,[,v])=>s+v.q,0);
+  qn.textContent=n;qb.classList.toggle('has',n>0);
+  qb.setAttribute('aria-label',`Запрос КП: ${n} ${plur(n,['позиция','позиции','позиций'])}`);
+  kpl.innerHTML=L.length?L.map(([k,v])=>`<div class="kp-i"><div class="th">${v.art}</div><div><b>${esc(v.n)}</b><span>${esc(v.w)}</span>
+    <div class="kp-q"><button type="button" data-q="${k}" data-d="-1" aria-label="Меньше: ${esc(v.n)}">−</button><em>${v.q}</em><button type="button" data-q="${k}" data-d="1" aria-label="Больше: ${esc(v.n)}">+</button></div></div>
+    <div><div class="pr2">${rub(v.p*v.q)}</div><button type="button" class="rm" data-r="${k}">Убрать</button></div></div>`).join('')
+    :`<div class="kp-e"><svg viewBox="0 0 110 110" aria-hidden="true"><g fill="none" stroke="#9a6c43" stroke-width="2">${[10,19,27,34,41,47,52].map(r=>`<circle cx="${54+r*.02}" cy="${56-r*.03}" r="${r}"/>`).join('')}</g></svg>Пока пусто. Добавьте модели из&nbsp;каталога или соберите стол под свой размер.</div>`;
+  kpl.hidden=false;
+  $('#kpt').textContent=rub(L.reduce((s,[,v])=>s+v.p*v.q,0));
+  kpf.hidden=!L.length;
+}
+kpl.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.r)Q.delete(b.dataset.r);
+  else if(b.dataset.q){const it=Q.get(b.dataset.q);it.q+=+b.dataset.d;if(it.q<1)Q.delete(b.dataset.q);}
+  renderQ();syncAdd();
+  const f=kpl.querySelector('button')||$('#kpX');f.focus();
 });
+let opener=null;
+function openKP(){
+  opener=document.activeElement;kpok.hidden=true;renderQ();
+  kp.hidden=false;ov.hidden=false;document.documentElement.classList.add('kp-on');$('#kpX').focus();
+}
+function closeKP(){
+  kp.hidden=true;ov.hidden=true;document.documentElement.classList.remove('kp-on');
+  if(opener&&opener.focus)opener.focus();
+}
+qb.addEventListener('click',openKP);$('#kpX').addEventListener('click',closeKP);ov.addEventListener('click',closeKP);
+$$('[data-kp]').forEach(b=>b.addEventListener('click',openKP));
+document.addEventListener('keydown',e=>{
+  if(kp.hidden)return;
+  if(e.key==='Escape'){closeKP();return;}
+  if(e.key==='Tab'){const f=$$('button,input,textarea,a[href]',kp).filter(x=>!x.closest('[hidden]')&&!x.disabled);if(!f.length)return;
+    const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
+});
+kpf.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=kpf.elements.n,c=kpf.elements.c,er=$('#kpe');
+  n.classList.toggle('bad',!n.value.trim());c.classList.toggle('bad',c.value.trim().length<5);
+  if(!n.value.trim()){er.textContent='Напишите, как к вам обращаться.';n.focus();return;}
+  if(c.value.trim().length<5){er.textContent='Оставьте телефон или ник в Telegram — пришлём туда КП.';c.focus();return;}
+  er.textContent='';
+  const code='Д-'+(1000+Math.floor(Math.random()*9000));
+  $('#kpokT').textContent=`Спасибо, ${n.value.trim().split(' ')[0]}! Пришлём коммерческое предложение с ценой, сроком и образцами цвета в течение рабочего дня. Номер запроса ${code}.`;
+  kpf.hidden=true;kpl.hidden=true;kpok.hidden=false;kpok.focus();
+  Q.clear();qn.textContent='0';qb.classList.remove('has');syncAdd();kpf.reset();
+});
+$('#kpDone').addEventListener('click',()=>{renderQ();closeKP();});
+
+/* ---------- стол под размер ---------- */
+const cfg={L:200,W:90,w:WN[0],lg:'Прямые'};
+const RATE={'Дуб натуральный':62000,'Дуб копчёный':68000,'Ясень белёный':56000,'Орех':82000},LEG={'Прямые':18000,'Трапеция':26000,'Опоры':32000};
+const price=()=>Math.round((cfg.L*cfg.W/1e4*RATE[cfg.w]+LEG[cfg.lg])/100)*100;
+const seats=()=>Math.max(2,Math.floor(cfg.L/60)*2);
+$('#cwood').innerHTML=WN.map((n,i)=>`<label><input type="radio" name="wood" value="${n}"${i?'':' checked'}><span><i style="background-image:url(${sw(n)})"></i>${n}</span></label>`).join('');
+$('#clg').innerHTML=Object.keys(LEG).map((n,i)=>`<label><input type="radio" name="leg" value="${n}"${i?'':' checked'}><span>${n}${LEG[n]>18000?` <small>+${rub(LEG[n]-18000)}</small>`:''}</span></label>`).join('');
+const tv=$('#tv');
+function tableSVG(){
+  const {L,W,lg}=cfg,k=1.85,cx=400,cy=225,tw=L*k,th=W*k,x0=cx-tw/2,y0=cy-th/2,x1=x0+tw,y1=y0+th;
+  const n=Math.max(1,Math.floor(L/60)),cd=40*k,cw=42*k;
+  let ch='';
+  for(let i=0;i<n;i++){const x=x0+(i+.5)*tw/n-cw/2;
+    ch+=`<rect x="${x.toFixed(1)}" y="${(y0-cd*.62).toFixed(1)}" width="${cw.toFixed(1)}" height="${cd.toFixed(1)}" rx="8"/><path d="M${(x+6).toFixed(1)} ${(y0-cd*.62+5).toFixed(1)}h${(cw-12).toFixed(1)}"/>`;
+    ch+=`<rect x="${x.toFixed(1)}" y="${(y1-cd*.38).toFixed(1)}" width="${cw.toFixed(1)}" height="${cd.toFixed(1)}" rx="8"/><path d="M${(x+6).toFixed(1)} ${(y1+cd*.62-5).toFixed(1)}h${(cw-12).toFixed(1)}"/>`;}
+  const lam=Math.max(3,Math.round(W/14));let ll='';for(let i=1;i<lam;i++){const y=y0+i*th/lam;ll+=`M${x0} ${y.toFixed(1)}H${x1}`;}
+  const ey=470,tk=4*k,fy=ey+tk+71*k;
+  let legs='';const lgs='fill="url(#wp)" stroke="#5e4027" stroke-width="1.2"';
+  if(lg==='Прямые'){[x0+8*k,x1-14*k].forEach(x=>{legs+=`<rect x="${x.toFixed(1)}" y="${(ey+tk).toFixed(1)}" width="${(6*k).toFixed(1)}" height="${(71*k).toFixed(1)}" ${lgs}/>`;});}
+  else if(lg==='Трапеция'){[[x0+22*k,x0+6*k],[x1-22*k,x1-6*k]].forEach(([a,b])=>{const s=a<b?1:-1;
+    legs+=`<path d="M${(a-3*k*s).toFixed(1)} ${(ey+tk).toFixed(1)}L${(a+3*k*s).toFixed(1)} ${(ey+tk).toFixed(1)}L${(b+3*k*s).toFixed(1)} ${fy.toFixed(1)}L${(b-3*k*s).toFixed(1)} ${fy.toFixed(1)}Z" ${lgs}/>`;});}
+  else{[x0+10*k,x1-16*k].forEach(x=>{legs+=`<rect x="${x.toFixed(1)}" y="${(ey+tk).toFixed(1)}" width="${(6*k).toFixed(1)}" height="${(65*k).toFixed(1)}" ${lgs}/><rect x="${(x-14*k).toFixed(1)}" y="${(fy-6*k).toFixed(1)}" width="${(34*k).toFixed(1)}" height="${(6*k).toFixed(1)}" rx="2" ${lgs}/>`;});}
+  const dy=y0-cd*.62-26,dx=x1+30,hx=x0-34;
+  const tick=(x,y,v)=>v?`M${x-6} ${y}h12`:`M${x} ${y-6}v12`;
+  return `<defs><pattern id="wp" patternUnits="userSpaceOnUse" width="540" height="330"><image href="${sw(cfg.w)}" width="540" height="330" preserveAspectRatio="none"/></pattern></defs>
+  <g fill="#ebe7de" stroke="#8a7a66" stroke-width="1.3">${ch}</g>
+  <rect x="${x0+5}" y="${y0+7}" width="${tw}" height="${th}" rx="5" fill="#000" opacity=".1"/>
+  <rect x="${x0}" y="${y0}" width="${tw}" height="${th}" rx="5" fill="url(#wp)" stroke="#5e4027" stroke-width="1.3"/>
+  <path d="${ll}" stroke="#3b2715" stroke-opacity=".16" stroke-width="1"/>
+  <g class="dim"><path d="M${x0} ${dy}H${x1}${tick(x0,dy)}${tick(x1,dy)}"/><path d="M${dx} ${y0}V${y1}${tick(dx,y0,1)}${tick(dx,y1,1)}"/><path d="M${hx} ${ey}V${fy.toFixed(1)}${tick(hx,ey,1)}${tick(hx,fy,1)}"/></g>
+  <text class="dim-t" x="${cx}" y="${dy-10}" text-anchor="middle">${L} см</text>
+  <text class="dim-t" x="${dx+12}" y="${cy}" transform="rotate(90 ${dx+12} ${cy})" text-anchor="middle" dy="-2">${W} см</text>
+  <text class="dim-t" x="${hx-12}" y="${(ey+fy)/2}" transform="rotate(-90 ${hx-12} ${(ey+fy)/2})" text-anchor="middle">75 см</text>
+  <path d="M${x0-60} ${(fy+.5).toFixed(1)}H${x1+60}" stroke="#211e1b" stroke-opacity=".3"/>
+  ${legs}
+  <rect x="${x0}" y="${ey}" width="${tw}" height="${tk}" rx="1.5" fill="url(#wp)" stroke="#5e4027" stroke-width="1.2"/>
+  <text x="${x0}" y="${fy+30}" font-size="15" fill="#5b5852">Вид сбоку</text><text x="${x0}" y="${y1+cd*.62+30}" font-size="15" fill="#5b5852">Вид сверху · ${seats()} мест</text>`;
+}
+let cpShown=0,cpRaf=0;
+function drawCfg(anim){
+  tv.innerHTML=tableSVG();
+  tv.setAttribute('aria-label',`Чертёж стола ${cfg.L} на ${cfg.W} сантиметров, высота 75, ${cfg.w.toLowerCase()}, ножки: ${cfg.lg.toLowerCase()}, ${seats()} мест`);
+  $('#lv').textContent=cfg.L+' см';$('#wv').textContent=cfg.W+' см';$('#seats').textContent=`${seats()} ${plur(seats(),['место','места','мест'])}`;
+  $('#wn').textContent=WD[cfg.w].s;
+  [['#cl'],['#cwd']].forEach(([id])=>{const r=$(id);r.style.setProperty('--f',((r.value-r.min)/(r.max-r.min)*100)+'%');});
+  const to=price();cancelAnimationFrame(cpRaf);
+  if(RM||!anim){cpShown=to;$('#cp').textContent=rub(to);return;}
+  const from=cpShown,t0=performance.now();
+  const step=t=>{const u=Math.min(1,(t-t0)/450),e=1-Math.pow(1-u,3);cpShown=from+(to-from)*e;$('#cp').textContent=rub(Math.round(cpShown/100)*100);if(u<1)cpRaf=requestAnimationFrame(step);};
+  cpRaf=requestAnimationFrame(step);
+}
+$('#cl').addEventListener('input',e=>{cfg.L=+e.target.value;drawCfg(1);});
+$('#cwd').addEventListener('input',e=>{cfg.W=+e.target.value;drawCfg(1);});
+$('#cfgF').addEventListener('change',e=>{const t=e.target;if(t.name==='wood'){cfg.w=t.value;drawCfg(1);}if(t.name==='leg'){cfg.lg=t.value;drawCfg(1);}});
+$('#cfgF').addEventListener('submit',e=>e.preventDefault());
+drawCfg(0);
+$('#cadd').addEventListener('click',()=>{
+  addQ(`t${cfg.L}x${cfg.W}${WD[cfg.w].k}${cfg.lg}`,{n:`Стол под размер ${cfg.L}×${cfg.W} см`,w:`${cfg.w} · ножки: ${cfg.lg.toLowerCase()}`,p:price(),art:`<img src="${sw(cfg.w)}" alt="">`});
+  const b=$('#cadd');b.textContent='Добавлено. Добавить ещё один';setTimeout(()=>{b.textContent='Добавить в запрос КП';},2200);
+});
+
+/* ---------- каталог ---------- */
+const CATS=['Все','Столы','Стулья','Хранение','Кровати','Полки'];let fc='Все',so='pop';
+$('#chips').innerHTML=CATS.map((c,i)=>`<button type="button" data-c="${c}" aria-pressed="${!i}">${c}<sup>${i?D.filter(d=>d.c===c).length:D.length}</sup></button>`).join('');
+const list=()=>D.filter(d=>fc==='Все'||d.c===fc).sort((a,b)=>so==='lo'?a.p-b.p:so==='hi'?b.p-a.p:so==='new'?(b.nw-a.nw)||b.pop-a.pop:b.pop-a.pop);
+const card=d=>`<article class="pr"><div class="im"><img src="img/cat/${d.a}.webp" alt="${esc(d.n)}" width="760" height="627" loading="lazy" decoding="async">${d.nw?'<span class="nw">Новинка</span>':''}</div>
+  <div class="bd"><h3>${esc(d.n)}</h3><span class="m"><i style="background-image:url(${sw(d.w)})"></i>${d.w}</span>
+  <div class="ft2"><span class="p">от ${rub(d.p)}</span><button type="button" class="add" data-a="${d.i}"></button></div></div></article>`;
+function draw(){$('#grid').innerHTML=list().map(card).join('');syncAdd();}
+function syncAdd(){$$('.add').forEach(b=>{const d=D[+b.dataset.a],on=Q.has('p'+d.i);b.classList.toggle('on',on);b.textContent=on?'✓':'+';b.setAttribute('aria-label',on?`${d.n} уже в запросе КП, открыть запрос`:`Добавить в запрос КП: ${d.n}`);});}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fc=b.dataset.c;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw();});
+$('#so').addEventListener('change',e=>{so=e.target.value;draw();});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const d=D[+b.dataset.a];
+  if(Q.has('p'+d.i)){openKP();return;}
+  addQ('p'+d.i,{n:d.n,w:d.w,p:d.p,art:`<img src="img/cat/${d.a}.webp" alt="">`});b.focus();});
+draw();renderQ();
+
+/* ---------- скролл ---------- */
+const hd=$('#hd');let tk=false;
+function onScroll(){hd.classList.toggle('sc',scrollY>8);rgUpdate();}
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;onScroll();});}},{passive:true});
+addEventListener('resize',()=>{rgYear=-1;onScroll();});
+onScroll();
 })();

@@ -1,14 +1,8 @@
-Фото: CC0 / public domain (StockSnap, WordPress Photo Directory, Wikimedia Commons через Openverse). Атрибуция не требуется.
+Источники изображений — «Дубрава» (демо-проект студии noise, компания вымышленная)
 
-p0.webp  Wooden Chair — Ryan Riggins (stocksnap, cc0) https://stocksnap.io/photo/wooden-chair-0DH6S6OU6Q
-p6.webp  Interior Design — Kristin Hardwick (stocksnap, cc0) https://stocksnap.io/photo/interior-design-HIH67XC5G0
-p21.webp  House Home — Mike Birdy (stocksnap, cc0) https://stocksnap.io/photo/house-home-6KJ12UWOKQ
-p23.webp  Interior Design — Breather (stocksnap, cc0) https://stocksnap.io/photo/interior-design-478BZDEA2Y
-p26.webp  Bed Bedroom — Matt Bango (stocksnap, cc0) https://stocksnap.io/photo/bed-bedroom-NNZ04PGNFD
-p17.webp  Wooden Table — Marianne (stocksnap, cc0) https://stocksnap.io/photo/wooden-table-FZW8F13DT2
-p12.webp  Wooden Table — Kari Shea (stocksnap, cc0) https://stocksnap.io/photo/wooden-table-NABSTMJFQH
-
-img/rings.webp — "2020-05-17 Treering at GrosserSonnleitstein Lower Austria", Rosso Robot, CC BY-SA 4.0, Wikimedia Commons (фон удалён, обрезано)
-img/wood/* — рендеры на текстурах Poly Haven (oak_veneer_01, white_oak_veneer, white_maple_veneer, walnut_veneer), CC0
-img/cat/* — студийные рендеры (Blender); модели Poly Haven CC0: modern_coffee_table_01, modern_arm_chair_01, bar_chair_round_01, modern_wooden_cabinet, side_table_01, wooden_display_shelves_01
-hdr/studio_1k.hdr — Poly Haven, CC0
+life-1.webp — «Wooden Chair», Ryan Riggins, StockSnap, CC0
+life-2.webp — «Wooden Table», Kari Shea, StockSnap, CC0
+life-3.webp — «Bed Bedroom», Matt Bango, StockSnap, CC0
+wood/*-s.jpg — текстуры шпона Poly Haven, CC0 (oak_veneer_01, white_oak_veneer, white_maple_veneer, walnut_veneer)
+cat/*.webp — собственные рендеры в Blender по моделям Poly Haven, CC0
+oak-slice*.webp — спил дуба сгенерирован в коде (без фото)
